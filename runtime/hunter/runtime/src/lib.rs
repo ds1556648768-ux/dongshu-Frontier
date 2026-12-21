@@ -1,6 +1,11 @@
 #![no_std]
 extern crate alloc;
 mod api;
+use api as hunter;
+#[path="../../../dongshu-Frontier-SDK/src/hit_receipt.rs"]
+mod hit_receipt;
+#[path="../../native_hit_receipt.rs"]
+mod native_hit_receipt;
 mod independent;
 mod hunter_clock;
 mod crystal_owner;
@@ -59,6 +64,7 @@ extern "C" fn clear(owner:u32,h:u32,effect:u32){
     if let Some(s)=handler(owner,effect){(s.clear)(owner,h)}
 }
 extern "C" fn clear_hunter(h:u32){
+    native_hit_receipt::forget_hunter(h);
     independent::death(h);
     PENDING.with(|p|{p.remove(&h);});
     SEEN.with(|s|s.retain(|&(hunter,_,_),_|hunter!=h));
@@ -73,6 +79,7 @@ extern "C" fn clear_hunter(h:u32){
     for (owner,s) in active{(s.clear)(owner,h)}
 }
 extern "C" fn retire(owner:u32){
+    native_hit_receipt::retire(owner);
     independent::retire_source(owner);
     PENDING.with(|p|p.retain(|_,(e,_)|e.owner!=owner));
     SEEN.with(|s|s.retain(|&(_,o,_),_|o!=owner));
@@ -138,7 +145,7 @@ extern "C" fn candidate(e:&Event){
     let rules=OWNERS.with(|all|{
         let o=all.get(&e.owner)?;
         let mut rules=o.rows.get(&e.row)?.clone();
-        rules.retain(|&effect,_|effect!=independent::fx::TRACK && !o.independent.contains_key(&(e.row,effect)));
+        rules.retain(|&effect,_|effect!=independent::fx::TRACK && effect!=native_hit_receipt::TRACK && !o.independent.contains_key(&(e.row,effect)));
         (!rules.is_empty()).then_some(rules)
     });
     let Some(rules)=rules else{return};
@@ -193,6 +200,7 @@ unsafe fn settle(h:u32)->u32{
     let blast_scope=hunter_clock::blast_runtime::begin_hit(h,pending);
     let (before,evade)=actor.map_or((0,0.),|v|unsafe{(read::<i16>(h,5078),v.evade_invulnerability_remaining())});
     let evidence=life.map(|id|independent::capture(&e,id)).unwrap_or_default();
+    let native_hit = native_hit_receipt::begin(h,cursor,serial);
     let r=original!(h);
     let after=actor.map_or(0,|_|unsafe{read::<i16>(h,5078)});
     if GUARDED.swap(prior,Relaxed)==h {e.flags|=GUARD}
@@ -200,6 +208,7 @@ unsafe fn settle(h:u32)->u32{
     DEFENDING.store(old,Relaxed);
     let (g,s)=unsafe{action::current(h)};
     e.group=g.into();e.slot=s.into();e.result=r;e.phase=AFTER;
+    native_hit_receipt::finish(native_hit,&e);
     #[cfg(feature="world-freeze")]
     hunter_clock::blast_runtime::finish_hit(blast_scope,e.flags&GUARD!=0);
     emit(&e);
@@ -218,7 +227,9 @@ unsafe fn power(h:u32)->u32 {
 #[forge::hook(offset=0x2f22e8)]
 unsafe fn recoil(h:u32,yaw:u32,kind:u32,b:u32,c:u32,d:u32)->u32 {
     if h==DEFENDING.load(Relaxed) && matches!(kind,2|4|6|12|13|14|15|18|25|67|80) {THROWN.store(h,Relaxed);}
-    original!(h,yaw,kind,b,c,d)
+    let result=original!(h,yaw,kind,b,c,d);
+    native_hit_receipt::recoil(h,yaw,kind,result);
+    result
 }
 
 static API:Api=Api{subscribe,register,accepted,retire,matches,dose,attach,clear,clear_hunter,reduce,candidate};
@@ -240,5 +251,6 @@ fn start(){
     forge::install_hook!(base,settle);
     forge::install_hook!(base,power);
     forge::install_hook!(base,recoil);
+    native_hit_receipt::publish();
 }
 

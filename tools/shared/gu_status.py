@@ -71,11 +71,13 @@ def main():
     parser.add_argument("--activity", default="", help="单个工程本轮实际改动和下一步")
     parser.add_argument("--goal", default="", help="本轮用户目标，优先于日志")
     parser.add_argument("--tick", action="store_true", help="定时自查，比较最近一次记录和源码变动")
+    parser.add_argument("--build-chain", action="store_true", help="核对行为工具调用和正式构建消费证据")
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args()
     if not args.inventory:
         raise SystemExit(gu_flow.run(args.deliver or args.project, delivery=bool(args.deliver),
-                                    as_json=args.json, goal=args.goal, activity=args.activity, tick=args.tick))
+                                    as_json=args.json, goal=args.goal, activity=args.activity, tick=args.tick,
+                                    build_chain=args.build_chain))
     print("独立文件对比，差异不代表开发偏离。")
     print("共享根目录", ROOT)
     if not MODS.is_dir():

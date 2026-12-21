@@ -13,3 +13,12 @@ impl Route{
           (current==self.arena || current==self.room && previous==self.arena)).then_some(self.room as u32)
     }
 }
+
+/// Tests an XZ point against an open rectangle after shrinking all four edges.
+/// Bounds are [xmin, xmax, zmin, zmax]. Y is ignored, and points on an
+/// inset edge are outside. Use a nonnegative inset for inward offsets.
+pub const fn inside_xz(position: [f32; 3], bounds: [f32; 4], inset: f32) -> bool {
+    let [x, _, z] = position;
+    let [xmin, xmax, zmin, zmax] = bounds;
+    xmin + inset < x && x < xmax - inset && zmin + inset < z && z < zmax - inset
+}

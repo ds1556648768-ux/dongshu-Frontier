@@ -15,3 +15,9 @@ selection = "lib::queue_selection"
 phase = "tower_battle::advance"
 executor = "macro29::admit"
 priority = "macro29::source_priority"
+
+[projects.shantien]
+build_chain = true
+
+[projects.em043_11-gold-deviljho]
+build_chain = true

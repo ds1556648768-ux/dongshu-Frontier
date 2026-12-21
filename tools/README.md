@@ -4,6 +4,8 @@
 
 | 工作 | 文件或目录 | 输入和结果 |
 |---|---|---|
+| 任务索引 | [quest_species_index.py](shared/quest_species_index.py) | 按物种查询已有明文任务，需要外部工坊 quest_core 和任务目录 |
+| 构建证据 | [gu_flow_build.py](shared/gu_flow_build.py) | 通过 gu_status.py --project 工程名 --build-chain --json 检查生成物与正式依赖 |
 | 工程状态 | [gu_status.py](shared/gu_status.py) | 读取已有工程和交付记录。使用 --project 或 --deliver 指定项目，--inventory 才另查现装 |
 | 开发流程 | [gu_flow.py](shared/gu_flow.py) · [流程说明](../docs/本地流程检查.md) | 配合 flow.toml 检查推进情况、入口和连续性。用作纠偏提示 |
 | 常规审计 | [monster-audit](shared/monster-audit/README.md) | 按配置回读表、资源、交付依赖和服务。--frontier-sdk 需要对应发布目录 |

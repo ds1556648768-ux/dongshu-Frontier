@@ -14,7 +14,6 @@ mod element_resistance;
 #[path="../../zenith_venom_protection.rs"]
 mod venom_protection;
 pub(super) fn publish_effects(){fx::publish();native_rules::publish();}
-#[cfg(feature="world-freeze")]
 pub(super) fn is_current_quest(q:u32)->bool{SESSION.with(|s|s.quest==q && !s.ended)}
 
 type Guard = (Probe, Review, Verdict);
@@ -51,6 +50,7 @@ pub(super) static SESSION:Shared<Session>=Shared::new(Session{
 
 // Scope all independent registrations to one hunt. Keep legacy owners intact.
 fn reset_bindings(){
+    crate::native_hit_receipt::reset();
     #[cfg(feature="world-freeze")] crate::world_settlement::reset();
     #[cfg(feature="world-freeze")] hunter_clock::absolute_freeze_runtime::reset();
     #[cfg(feature="world-freeze")] hunter_clock::zenith_ice_runtime::reset();
@@ -64,7 +64,7 @@ fn reset_bindings(){
                 if r.is_empty(){o.rows.remove(&row);}
             }
         }
-        o.rows.retain(|_,r|{r.remove(&fx::TRACK);!r.is_empty()});
+        o.rows.retain(|_,r|{r.remove(&fx::TRACK);r.remove(&crate::native_hit_receipt::TRACK);!r.is_empty()});
         o.live.retain(|_,(_,row,_,_,_)|o.rows.contains_key(row));
     });
     PENDING.with(|q|q.retain(|_,(_,life)|life.is_none()));

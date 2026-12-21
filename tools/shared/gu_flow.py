@@ -166,12 +166,29 @@ def check_method(blocks, aim, flag):
         flag("疑似逐宏施工，先核对是否共用同一实现", "先停下一宏，查看实际改动。若是逐号补同类分支，立即改为复用源规则，按缺失机制一次适配所有同类宏，核对真实调用与恢复。抽样、专属回调或直接阻塞只处理必要差异。", *evidence[-3:], plan)
 
 
-def review(key, spec, goal="", activity="", cache=None):
+def review(key, spec, goal="", activity="", cache=None, build_chain=False):
     folder = (ROOT / spec.get("project", key)).resolve()
     if folder.parent != ROOT:
         raise ValueError("须指定 GU 一级工程")
     path = folder / "当前进度.md"
     out = dict(project=key, file=str(path), signals=[], gates=[], review_now=False)
+    def flag(reason, advice, *items):
+        out["review_now"] = True
+        out["signals"].append(dict(reason=reason, advice=advice,
+                                   evidence=[v for v in items if v]))
+
+    from gu_flow_build import FILE, review_build_chain
+    if build_chain or spec.get("build_chain") or (folder / FILE).is_file():
+        out["build_chain"] = check = review_build_chain(folder)
+        for field, label, success in [
+            ("team", "团队工具调用", "recorded"),
+            ("generate", "物种生成物", "recorded"),
+            ("formal", "正式构建消费", "consumed"),
+        ]:
+            row = check[field]
+            if row["state"] != success:
+                flag(f"{label}待核：{row.get('detail', row['state'])}",
+                     "用已有调用日志及正式依赖定位断点。按机制推进可接路径，宏和动作作为抽样验收。")
     from gu_flow_continuity import next_batch
     blocks = sections(path.read_text(encoding="utf-8-sig"), spec) if path.is_file() else []
     history = [b for b in blocks if not spec.get("variant") or re.search(spec["variant"], b[0][1])]
@@ -198,11 +215,6 @@ def review(key, spec, goal="", activity="", cache=None):
         if r.get("progress"):
             break
     allowed = categories(re.sub(r"(?:暂停|暂不|不做|放下|先不|搁置)[^，。；,]*", "", aim))
-
-    def flag(reason, advice, *items):
-        out["review_now"] = True
-        out["signals"].append(dict(reason=reason, advice=advice,
-                                   evidence=[v for v in items if v]))
 
     def streak(kind):
         refs = []
@@ -272,7 +284,7 @@ def review(key, spec, goal="", activity="", cache=None):
     return out
 
 
-def run(keys=None, *, delivery=False, as_json=False, goal="", activity="", tick=False):
+def run(keys=None, *, delivery=False, as_json=False, goal="", activity="", tick=False, build_chain=False):
     specs = profiles()
     if activity and (not keys or len(keys)!=1):
         raise SystemExit("--activity 须指定单个项目")
@@ -290,7 +302,7 @@ def run(keys=None, *, delivery=False, as_json=False, goal="", activity="", tick=
             if key not in specs:
                 raise SystemExit(f"未识别项目 {key}，可选 {', '.join(specs)}")
             cache = workshop / "cache/gu_flow" if tick else None
-            result.append(review(key, specs[key], goal, activity, cache))
+            result.append(review(key, specs[key], goal, activity, cache, build_chain))
             if progress:
                 progress.update(done=i)
     from gu_flow_continuity import order_batch
@@ -309,6 +321,9 @@ def run(keys=None, *, delivery=False, as_json=False, goal="", activity="", tick=
                 if dispatch["selected"]:
                     print("  本批下一项", item["project"], dispatch["state"],
                           dispatch.get("next", {}).get("action", dispatch.get("reason")))
+            if chain := item.get("build_chain"):
+                print("  构建证据", item["project"], "团队", chain["team"]["state"],
+                      "生成", chain["generate"]["state"], "正式", chain["formal"]["state"])
             if len(keys)==1:
                 for route in item.get("paths", []):
                     print("  静态路径", route["source"], route["target"], route["status"], " → ".join(route["chain"]))
@@ -339,5 +354,6 @@ if __name__ == "__main__":
     parser.add_argument("--goal", default="")
     parser.add_argument("--json", action="store_true")
     parser.add_argument("--deliver", action="store_true")
+    parser.add_argument("--build-chain", action="store_true", help="核对行为工具调用和正式构建消费证据")
     args = parser.parse_args()
-    raise SystemExit(run(args.keys, delivery=args.deliver, as_json=args.json, goal=args.goal, activity=args.activity))
+    raise SystemExit(run(args.keys, delivery=args.deliver, as_json=args.json, goal=args.goal, activity=args.activity, build_chain=args.build_chain))

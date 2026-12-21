@@ -31,9 +31,6 @@ fn live_life(h:u32)->Option<Life>{
     let a=unsafe{Hunter::local()}.filter(|a|a.actor_address()==h && a.is_quest() && unsafe{a.is_alive()})?;
     independent::SESSION.with(|s|s.players.get(&a.actor_address()).filter(|p|p.managed).map(|p|p.life))
 }
-fn world_api()->Option<&'static WorldPendingProvider>{
-    unsafe{mhgu_sdk::service::find_on_game_thread(WORLD_PENDING_NAME,WORLD_PENDING_MAGIC)}
-}
 pub(super) struct Pending{
     ticket:WorldTicket,p:FreezePermit,b:Binding,provider:&'static WorldPendingProvider,
 }
@@ -41,7 +38,7 @@ pub(super) fn capture(h:u32,slot:u8,serial:u16)->Option<Pending>{
     if !mhgu_sdk::service::on_game_thread() || serial==u16::MAX ||
        !RULES.with(|rows|!rows.is_empty()) {return None}
     let life=live_life(h)?;
-    let provider=world_api()?;
+    let provider=world_pending_provider()?;
     let mut ticket=WorldTicket::default();
     if !(provider.capture)(&life,slot,serial,&mut ticket) || ticket.life!=life ||
        ticket.class!=2 || ticket.source!=2 || ticket.pending_slot!=slot || ticket.serial!=serial ||

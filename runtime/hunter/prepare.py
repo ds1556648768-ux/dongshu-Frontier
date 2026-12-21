@@ -106,7 +106,8 @@ lock=re.sub(r'\[\[package\]\]\nname = "mhfz-sdk".*?(?=\[\[package\]\])','',lock,
 write(d/'Cargo.lock',lock.replace(' "mhfz-sdk",\n',''))
 shutil.copyfile(root/'api.rs',d/'src/api.rs')
 shutil.copyfile(root/'independent.rs',d/'src/independent.rs')
-write(d/'src/lib.rs',rd(root/'runtime.rs').replace('__SKILL_HOOKS__',power))
+from native_hit_overlay import apply as apply_hit_receipt
+write(d/'src/lib.rs',apply_hit_receipt(rd(root/'runtime.rs').replace('__SKILL_HOOKS__',power)))
 manifest=d/'Cargo.toml'
 text=rd(manifest)
 if "world-freeze" not in text:

@@ -594,6 +594,16 @@ pub fn world_settlement()->Option<&'static WorldSettlementApi>{
     unsafe{service::find_on_game_thread(WORLD_OUTCOME,WORLD_OUTCOME_MAGIC)}
 }
 
+/// World rule registration can succeed before the native pending provider
+/// loads. Query both services on the game thread before using world receipts.
+pub fn world_settlement_ready() -> bool {
+    world_settlement().is_some() && world_pending_provider().is_some()
+}
+
+pub(crate) fn world_pending_provider() -> Option<&'static WorldPendingProvider> {
+    unsafe { service::find_on_game_thread(WORLD_PENDING_NAME, WORLD_PENDING_MAGIC) }
+}
+
 pub const ELZ_FREEZE:u32=u32::from_le_bytes(*b"ELZF");
 pub const ELZ_FREEZE_SOURCE_MASK:u32=0x0080_0000;
 pub const FREEZE_QUAL_NAME:&core::ffi::CStr=c"dongshu::FrontierFreezeQualificationV1";

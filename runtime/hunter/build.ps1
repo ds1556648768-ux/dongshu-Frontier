@@ -61,6 +61,8 @@ try {
      }
      [IO.File]::WriteAllText($libPath,$lib,[Text.UTF8Encoding]::new($false))
    }
+   python -B -X utf8 .\native_hit_overlay.py $libPath
+   if($LASTEXITCODE){throw 'FNH1 compiler overlay'}
    $out = Join-Path $PSScriptRoot $(if($WorldFreezeCandidate){'dist\world-freeze'}else{'dist\status-support'})
    if ($OutputDirectory) { $out = Join-Path $PSScriptRoot $OutputDirectory }
    New-Item -ItemType Directory -Force -Path $out | Out-Null
