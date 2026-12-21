@@ -9,6 +9,7 @@ GU 1.4 的边境扩展开发仓库。这里集中维护插件调用接口、共�
 | [猎人服务](runtime/hunter/) · [状态目录](runtime/hunter/status-catalog.json) | 维护猎人受击、异常、动作时钟和解除条件 |
 | [批处理工具索引](tools/README.md) | 查找任务、动作、场景、审计、平衡及打包入口 |
 | [从开工到验收](docs/怪物移植完整开发指令.md) | 查看开发顺序、复用原则和交付标准 |
+| [GU Mod 管理器](docs/GU-Mod管理器.md) | Windows EXE 和源码，管理 PC 重编端与 Switch SD 卡的 Mod |
 | [工作区准备](docs/工作区.md) | 还原原工程使用的目录名，核对外部依赖 |
 
 ## 当前基线
