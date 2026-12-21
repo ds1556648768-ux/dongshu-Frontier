@@ -1,0 +1,72 @@
+{
+  "input": "shantien/staging/m71-original-stage-input",
+  "atlas": "overview-source/map42-original-atlas.png",
+  "map": 71,
+  "gui_template": 70,
+  "elf": "reference/mhgu/main.elf",
+  "verified_world_span": {
+    "2": [
+      42000,
+      42000
+    ],
+    "16": [
+      30000,
+      30000
+    ]
+  },
+  "units_per_px": 62.5,
+  "landmarks": [
+    [
+      2,
+      8000,
+      7000,
+      118.672,
+      59.232
+    ],
+    [
+      2,
+      8214.599609375,
+      10012.900390625,
+      122.106,
+      107.438
+    ]
+  ],
+  "languages": [
+    "eng",
+    "chS",
+    "chT"
+  ],
+  "host": "shantien/content",
+  "library": "libshantien_body_private_host_r47.so",
+  "args": [
+    "--features",
+    "original-collapse-development"
+  ],
+  "event": {
+    "source": "23585d0",
+    "phase": 2,
+    "threshold": 40,
+    "action": [
+      6,
+      3
+    ],
+    "terminal_clip": 160,
+    "from": 1,
+    "to": 2,
+    "hunter": [
+      8214.599609375,
+      -16.100000381469727,
+      10012.900390625
+    ],
+    "yaw": 36800,
+    "actor": [
+      8000,
+      0,
+      7000
+    ],
+    "continuation_phase": 3,
+    "carrier": "shantien/staging/local-crash-event-r5/shantien_collapse_private.STAGING-ONLY.arc",
+    "carrier_key": "stage\\shantien_collapse_private\\event_sis"
+  },
+  "common_sis": "native-files/common-parts/m71-sis-sbc.arc"
+}

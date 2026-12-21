@@ -1,0 +1,9 @@
+{
+  "ledger": "../thunder-ice-fatalis/reference/em167-source-attack-ledger.json",
+  "mapping": "../thunder-ice-fatalis/build/assets/all-original-shape-groups/body-static-readback.json",
+  "effects": {"0x100000": "BRKP"},
+  "reference": "../thunder-ice-fatalis/reference/r10/status23-source-full.json",
+  "sdt": "../thunder-ice-fatalis/inputs/decoded/mhfsdt.bin",
+  "expected_status": 23,
+  "expected_mask": "0x100000"
+}

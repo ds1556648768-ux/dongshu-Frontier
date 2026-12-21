@@ -1,0 +1,1 @@
+fn main()->anyhow::Result<()>{senyu_monster_port::run(Default::default())}

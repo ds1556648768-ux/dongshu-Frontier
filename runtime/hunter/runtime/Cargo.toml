@@ -1,0 +1,19 @@
+[package]
+name = "frontier-hunter-runtime"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+doctest = false
+
+[dependencies]
+mhgu-sdk = { path = "F:/GU/mhgu-mods/crates/mhgu-sdk" }
+mhgu-forge = "1.5.0"
+
+
+[features]
+map52 = []
+crystal-fhr = []
+world-freeze = ["mhgu-forge/imgui"]

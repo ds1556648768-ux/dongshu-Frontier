@@ -1,0 +1,9 @@
+[package]
+name = "senyu-exact-selector"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+anyhow = "1"
+mhfz-monster-port = { path = "../../../mhgu-mods/tools/mhfz-monster-port" }

@@ -1,0 +1,17 @@
+# 无需登记大多数工程，自动发现 GU 根目录下含当前进度.md 的目录。
+# 仅当同一工程维护多个变体时，按各自进度小节的标题区分。
+[projects.elzelion-normal]
+project = "elzelion"
+shared = "原开局与共享古塔|11 区 GU 门表|旧古塔原路线与分变体"
+variant = "普通灼零|普通本体|普通 AI|普通版"
+
+[projects.elzelion-extreme]
+project = "elzelion"
+shared = "原开局与共享古塔|11 区 GU 门表|旧古塔原路线与分变体"
+variant = "极灼零|极型|极端灼零"
+sources = ["extreme-R32/source/src/lib.rs"]
+[projects.elzelion-extreme.watch]
+selection = "lib::queue_selection"
+phase = "tower_battle::advance"
+executor = "macro29::admit"
+priority = "macro29::source_priority"

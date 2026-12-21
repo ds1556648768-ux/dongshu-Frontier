@@ -1,0 +1,49 @@
+{
+  "name": "dongshu-Frontier SDK",
+  "author": "冻树",
+  "version": "1.4.2",
+  "runtime": "frontier-monster-runtime/dist/1.4.2",
+  "skills": "frontier-skills/batch1-t142/dist/b-public-api-v1-review-fixes",
+  "skill_sha256": "03d78957d771374cb8192f11a4297ccadb586ecd867008148cf39124c4553b02",
+  "sources": {
+    "src/hunter.rs": "frontier-hunter-runtime/api.rs",
+    "src/contact.rs": "GU共享开发包/port-kit/contact_api.rs",
+    "src/skills.rs": "frontier-skills/batch1-t142/interface/frontier_skills_v1.rs",
+    "include/frontier_skills_v1.h": "frontier-skills/batch1-t142/interface/frontier_skills_v1.h",
+    "docs/技能接口.md": "frontier-skills/batch1-t142/interface/接口说明.md",
+    "src/motion_clock.rs": "GU共享开发包/port-kit/motion_clock.rs",
+    "src/transition.rs": "GU共享开发包/port-kit/transition.rs"
+  },
+  "weapon": {
+    "dongshu_wiredash.nro": [
+      "WireGaugeV1",
+      "WireSpendV2",
+      "WireSpendRecipeCapsV1",
+      "WireCueV1"
+    ],
+    "sunbreak_ls.nro": [
+      "SwitchSkillCapsV1",
+      "SwitchSkillCapsV2",
+      "LsAirV1",
+      "WireSpendV2",
+      "SwitchScrollV2"
+    ],
+    "sunbreak_hh.nro": [
+      "HhAirV1",
+      "FieldSignalsV1",
+      "HornBookV1",
+      "WireSpendV2"
+    ],
+    "gu_scroll_manager.nro": [
+      "HornBookV1",
+      "ScrollCommitV1",
+      "ScrollSwapV1",
+      "SwitchScrollV1",
+      "SwitchScrollV2"
+    ],
+    "gu_wire_hud.nro": [
+      "WireGaugeV1"
+    ]
+  },
+  "consumer_release": "1.4.1"
+}

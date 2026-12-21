@@ -1,0 +1,15 @@
+{
+  "source": "em043_11-gold-deviljho/quest-source.json",
+  "template": 1010005,
+  "instances": [
+    "a",
+    "b"
+  ],
+  "tables": [
+    1,
+    2,
+    3
+  ],
+  "objective_text": "讨伐两头金色恐暴龙",
+  "sub_text": "A 讨伐一头金色恐暴龙　B 达成原伤害目标 100"
+}

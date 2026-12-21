@@ -1,0 +1,23 @@
+name = "霸种弩岩龙 21988"
+project = "odibatorasu"
+arc = "variants/overlord/em106_01.arc"
+tag = "em106_01"
+layout = "standard"
+members = { HDE="enemy/hit_data/odiba_r16_attack", HTS="enemy/hit_data/odiba_r16_shape", BDD="enemy/hit_data/em106_00_bodydata" }
+scope = "霸种 m22d 原生死亡收尾候选，核对配套攻击表及空亡动作槽"
+pending = ["77/78 原空中死亡链，97 不替代空亡", "M99 F130 专属反应与终结回执", "原生结算仅一次及重接"]
+
+[delivery]
+package = "variants/overlord"
+mod = "odibatorasu-overlord"
+manifest = "odibatorasu-audit-fix-readback.json"
+hash_key = "files"
+nro_key = "nro"
+plugin = "odibatorasu_overlord.nro"
+built = "variants/overlord/odibatorasu_overlord.nro"
+arc = "em106_01.arc"
+quests = [11021988]
+motions = [68,77,78,97]
+requires = ["mhgu-sdk.nro"]
+tune = "em106_01_dttune"
+resident = "MHGU-1.4-Test/Windows-MHGURecomp/data/romfs/nativeNX/loc/arc/resident.arc"

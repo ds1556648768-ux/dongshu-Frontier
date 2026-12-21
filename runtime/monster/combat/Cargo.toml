@@ -1,0 +1,13 @@
+[package]
+name = "frontier-combat-runtime"
+version = "1.4.2"
+edition = "2024"
+publish = false
+
+[lib]
+path="lib.rs"
+crate-type = ["cdylib"]
+
+[dependencies]
+mhgu-forge = "=1.5.0"
+mhgu-sdk = {path="../../elzelion/dependency-snapshot/crates/mhgu-sdk"}

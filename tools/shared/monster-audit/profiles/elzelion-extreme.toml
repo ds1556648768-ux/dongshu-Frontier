@@ -1,0 +1,33 @@
+name = "极型灼零龙"
+project = "elzelion"
+arc = "build/extreme-R32/m72-body-native-rearm-v1.0.5/payload-nativeNX/arc/enemy/em166_01.arc"
+tag = "em166_01"
+layout = "lab"
+scope = "m72 v1.0.5 离线整包，R36 native_rows 仅作历史对照"
+counts = { HDE = 16, BDD = 38, HTS = 13 }
+pending = ["未列入 native_rows 的攻击语义", "独立部位和原银行映射", "特殊反应和双满蓄联动"]
+
+[[reports]]
+path = "extreme-R32/evidence/source-ai-r33/r36_route_readback.json"
+rows = "native_rows"
+index = "hde"
+complete = false
+fields = { group = "hts", power = "power" }
+
+[delivery]
+package = "build/extreme-R32/m72-body-native-rearm-v1.0.5"
+mod = "payload-nativeNX"
+native = "."
+manifest = "assembly-readback.json"
+hash_key = "file_hashes"
+nro_key = "candidate_extreme_nro_sha256"
+plugin = "gu_elzelion_extreme_r32_fixed.nro"
+arc = "em166_01.arc"
+quests = [11055583,11055714]
+layers = 43
+requires = ["mhgu-sdk.nro"]
+tune = "em166_01_elzlab_tune"
+resident = "MHGU-1.4-Test/Windows-MHGURecomp/data/romfs/nativeNX/loc/arc/resident.arc"
+provider_markers = { "HCM1/HQC1"=["GUHunterContactV1","GUContactCoordinatorV1","HCM1/HQC1 conflict"] }
+map_reference = { "loc/arc/stage/map_com/m72.arc"="unknown-23605/tower/overlay/romfs/nativeNX/loc/arc/stage/map_com/m72.arc" }
+provider_candidate = "frontier-monster-runtime/frontier_contact_runtime.nro"

@@ -1,0 +1,242 @@
+[
+  {
+    "id": "15-unknown-23605",
+    "root": "unknown-23605/fix-t6/plugin",
+    "role": "consumer",
+    "feature": "",
+    "plugin": "unknown_23605.nro",
+    "kinds": [
+      112
+    ],
+    "quests": [
+      11023605
+    ],
+    "env": {},
+    "target": "armv7a-none-eabi",
+    "version": "1.4.1"
+  },
+  {
+    "id": "16-mi-ru",
+    "root": "mi-ru/plugin",
+    "role": "consumer",
+    "feature": "balance-t6,crystal-original",
+    "plugin": "mi_ru.nro",
+    "kinds": [
+      3954
+    ],
+    "quests": [
+      11055531
+    ],
+    "env": {},
+    "target": "armv7a-none-eabi",
+    "version": "1.4.1"
+  },
+  {
+    "id": "gu_elzelion_normal_r31_private",
+    "root": "elzelion/normal-R31/source",
+    "role": "consumer",
+    "feature": "ordinary-local-t4",
+    "plugin": "gu_elzelion_normal_r31.nro",
+    "kinds": [
+      166
+    ],
+    "quests": [
+      11023626
+    ],
+    "env": {},
+    "target": "armv7a-none-eabi",
+    "version": "1.4.1"
+  },
+  {
+    "id": "gu_elzelion_extreme_r32_private",
+    "root": "elzelion/extreme-R32/source",
+    "role": "consumer",
+    "feature": "m72-local-extreme",
+    "plugin": "gu_elzelion_extreme_r32_fixed.nro",
+    "kinds": [
+      422
+    ],
+    "quests": [
+      11055583,
+      11055714
+    ],
+    "env": {},
+    "target": "armv7a-none-eabi",
+    "version": "1.4.1"
+  },
+  {
+    "id": "17-ice-fatalis-ordinary",
+    "root": "ice-fatalis/ordinary-plugin",
+    "role": "consumer",
+    "feature": "",
+    "plugin": "gu_duremudira.nro",
+    "kinds": [
+      198
+    ],
+    "quests": [
+      11900132
+    ],
+    "env": {},
+    "target": "armv7a-none-eabi",
+    "version": "1.4.1"
+  },
+  {
+    "id": "guanzorumu-ambush",
+    "root": "guanzorumu-extreme/plugin",
+    "role": "consumer",
+    "feature": "ambush",
+    "plugin": "guanzorumu_55529.nro",
+    "kinds": [
+      154,
+      157
+    ],
+    "quests": [
+      11055529
+    ],
+    "env": {},
+    "target": "armv7a-none-eabi",
+    "version": "1.4.1"
+  },
+  {
+    "id": "odibatorasu-overlord",
+    "root": "odibatorasu/plugin",
+    "role": "consumer",
+    "feature": "",
+    "plugin": "odibatorasu_overlord.nro",
+    "kinds": [
+      362
+    ],
+    "quests": [
+      11021988
+    ],
+    "env": {
+      "ODIBA_NATIVE_QUEST_ID": "11021988",
+      "ODIBA_NATIVE_KIND": "362",
+      "ODIBA_NATIVE_MAP": "22",
+      "ODIBA_SOURCE_PROFILE": "9"
+    },
+    "target": "armv7a-none-eabi",
+    "version": "1.4.1"
+  },
+  {
+    "id": "odibatorasu-local-desert",
+    "root": "odibatorasu/plugin",
+    "role": "review",
+    "feature": "",
+    "plugin": "odibatorasu_local_desert.nro",
+    "kinds": [
+      106
+    ],
+    "quests": [
+      11023402
+    ],
+    "env": {
+      "ODIBA_NATIVE_QUEST_ID": "11023402",
+      "ODIBA_NATIVE_KIND": "106",
+      "ODIBA_NATIVE_MAP": "22",
+      "ODIBA_SOURCE_PROFILE": "10"
+    },
+    "target": "armv7a-none-eabi",
+    "version": "1.4.1"
+  },
+  {
+    "id": "gu_thunder167_slay_candidate",
+    "root": "thunder-ice-fatalis/source",
+    "role": "consumer",
+    "feature": "source28-contact",
+    "plugin": "gu_thunder167_body.nro",
+    "kinds": [
+      167
+    ],
+    "quests": [
+      11023649
+    ],
+    "env": {},
+    "target": "armv7a-none-eabi",
+    "version": "1.4.1"
+  },
+  {
+    "id": "shantien-deck-review",
+    "root": "shantien/content",
+    "role": "review",
+    "feature": "formal-original-deck",
+    "plugin": "shantien_deck_11023585.nro",
+    "kinds": [
+      2932
+    ],
+    "quests": [
+      11023585
+    ],
+    "env": {},
+    "target": "armv7a-none-eabi",
+    "version": "1.4.1"
+  },
+  {
+    "id": "shantien-local-11023585",
+    "root": "shantien/content",
+    "role": "consumer",
+    "feature": "native-arena-local",
+    "plugin": "shantien_11023585.nro",
+    "kinds": [
+      2932
+    ],
+    "quests": [
+      11023585
+    ],
+    "env": {},
+    "target": "armv7a-none-eabi",
+    "version": "1.4.1"
+  },
+  {
+    "id": "em043_11-gold-deviljho-internal-native-emc",
+    "root": "em043_11-gold-deviljho/forge-host",
+    "role": "host",
+    "feature": "internal-native-emc",
+    "plugin": "",
+    "kinds": [],
+    "quests": [],
+    "env": {},
+    "target": "armv7a-none-eabi",
+    "version": "1.4.1"
+  },
+  {
+    "id": "em043_11-gold-deviljho-original-leaf10",
+    "root": "em043_11-gold-deviljho/forge-host",
+    "role": "host",
+    "feature": "original-leaf10",
+    "plugin": "",
+    "kinds": [],
+    "quests": [],
+    "env": {},
+    "target": "armv7a-none-eabi",
+    "version": "1.4.1"
+  },
+  {
+    "id": "zerureusu-174-host",
+    "root": "zerureusu-174/plugin/host",
+    "role": "host",
+    "feature": "",
+    "plugin": "",
+    "kinds": [],
+    "quests": [],
+    "env": {},
+    "target": "armv7a-none-eabi",
+    "version": "1.4.1"
+  },
+  {
+    "id": "ice-district2-host",
+    "root": "ice-fatalis/district2/host",
+    "role": "host",
+    "feature": "",
+    "plugin": "",
+    "kinds": [
+      199
+    ],
+    "quests": [
+      11921746
+    ],
+    "env": {},
+    "target": "armv7a-none-eabi",
+    "version": "1.4.1"
+  }
+]

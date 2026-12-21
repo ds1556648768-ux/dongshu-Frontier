@@ -1,0 +1,1300 @@
+{
+  "schema": 1,
+  "coverage": {
+    "joint_trial": "共享驱动与真实怪物宿主、最终判定及资源已接；只列已核分支，游戏手测独立",
+    "driver_waits_for_proof": "共享驱动可执行，具体宿主仍因真实资格/保护缺失而拒绝",
+    "source_lifecycle_only": "已有原作状态全过程和部分 GU 行；未接实际 GU 操作与恢复",
+    "source_text_only": "原文字证据仅证明存在或区别；没有可以生成的命中和驱动证据",
+    "reaction_not_status": "原生受击、拘束等动作链；不以猎人持续异常建槽",
+    "original_runtime_chain": "原命中与至少一条处理链已核；仍不能等同于GU已注册或可手测"
+  },
+  "entries": [
+    {
+      "id": "crystal",
+      "name": "结晶",
+      "key": "CRYS",
+      "port": "joint_trial",
+      "source_masks": [
+        "0x4000"
+      ],
+      "rule_path": "FHL1",
+      "accepted_kind": [
+        "body",
+        "ground",
+        "projectile"
+      ],
+      "evidence": [
+        "../mi-ru/plugin/crystal-source-slots.json",
+        "../mi-ru/plugin/crystal-fhr-assembly-readback.json",
+        "../mi-ru/crystal-motion-port/artifacts/readback.json",
+        "dist/joint-hit/readback.json"
+      ],
+      "verified_host": {
+        "original_quest": 55531,
+        "gu_quest": 11055531,
+        "source_species": 113,
+        "gu_species": 3954,
+        "rows": [
+          [
+            82,
+            56,
+            57,
+            7,
+            "ground"
+          ],
+          [
+            82,
+            57,
+            58,
+            7,
+            "ground"
+          ],
+          [
+            82,
+            58,
+            59,
+            7,
+            "ground"
+          ],
+          [
+            82,
+            73,
+            76,
+            5,
+            "body"
+          ],
+          [
+            66,
+            52,
+            87,
+            27,
+            "projectile"
+          ],
+          [
+            66,
+            54,
+            89,
+            26,
+            "projectile"
+          ]
+        ],
+        "columns": [
+          "source_family",
+          "source_row",
+          "gu_hde",
+          "gu_hts",
+          "kind"
+        ],
+        "hit_input": 30,
+        "source_ticks": 300,
+        "escape_threshold": 68,
+        "initial_grace": 15,
+        "continuation_grace": 30,
+        "gu_face_press_mask": "0x01b0"
+      },
+      "lifetime": "只按真实猎人源步；主动与自然同刻优先主动。原命中30不是持续时间。源参数仅对本物种已证。",
+      "recovery": "原 2:41 407/507 主动，2:45 213/313→214/314（循环）→真落地206/306→正HP且续入207/307，核真实末片完成。",
+      "protection": "FHL1 实际活体、扣血、格挡、回避与控制器占用。原防护/耐性仅在已授权黑狐预览延后；后续物种不得继承这个豁免。",
+      "blocked": [
+        "2:42 与2:46方向派生",
+        "2:56特殊地面",
+        "原耐性/保护",
+        "附加输入组",
+        "多人和真机手测"
+      ]
+    },
+    {
+      "id": "enhanced_blast",
+      "name": "强化爆破（极袭爆雾龙）",
+      "key": null,
+      "effect_key": "EBLS",
+      "port": "original_runtime_chain",
+      "source_masks": [],
+      "rule_path": "FHE1",
+      "evidence": [
+        "https://wikiwiki.jp/nenaiko/システム/爆破属性#gb8ebfa1",
+        "https://www.4gamer.net/games/034/G003450/20180911013/"
+      ],
+      "source": {
+        "monster": "極み襲うボガバドルム",
+        "original_name": null,
+        "aux_family": 172,
+        "aux_row": 0,
+        "raw": "0000000000000000000000000000000006000000050000003200000032000000",
+        "duration_steps": 180,
+        "evasion_budget": 5,
+        "natural_damage": 50,
+        "contact_damage": 50,
+        "wave": {
+          "family": 148,
+          "row": 77,
+          "shape": 25,
+          "shape_record_stride": 32,
+          "delay_source_steps": 0,
+          "duration_source_steps": 5,
+          "radius_source": 100,
+          "hit_raw": "00000a00ff0002000000540000003201190000000000000000000000010000000000ff0000000000",
+          "shape_raw": "7f00000000000000000000000000c842000000000000000000000000000000000000000000000000",
+          "source_consumer": "81EC6FD4 → 81EC5DA6 → 8183F9B2: delay and lifetime fields are shifted right one before use"
+        },
+        "full_rolls": 3,
+        "backstep_rule": "回转的原减量为 2，步进为 1；5 次普通步进或 3 次回转。",
+        "special_cure": "消臭玉",
+        "resistance": "爆破耐性"
+      },
+      "lifetime": "计时到期或后续受击诱爆；明文 SDT 与原码确认自然计时 180 原步，原自然伤害输入 50、受击诱爆追加 50。受击分支检查真实扣血和动作门。",
+      "recovery": "三次回转回避或正常使用实际扣包的消臭玉；场地雾属怪物招式；仅实际接纳且按原作应施加强化爆破的事件可由 FHA1 提交。",
+      "protection": "爆破耐性有效，抵抗由 T120 在实际应用边界读取。",
+      "blocked": [
+        "怪物工程仍须接真实来源并提交事件；本包不自带爆雾龙本体。",
+        "已接 GU 原生附着三阶段与一次爆炸声画。边境原 1421:25–28／音77 对应资源待转换。队友端沿用 GU 普通爆破的原生联机声画。原场景按猎人槽停表门待核。"
+      ]
+    },
+    {
+      "id": "bad_poison",
+      "name": "坏毒（致命剧毒）",
+      "key": "BRKP",
+      "port": "driver_waits_for_proof",
+      "source_masks": [
+        "0x100000"
+      ],
+      "rule_path": "FHL1",
+      "accepted_kind": [
+        "body",
+        "ground",
+        "projectile"
+      ],
+      "evidence": [
+        "../thunder-ice-fatalis/reference/r10/status23-source-full.json",
+        "../thunder-ice-fatalis/build/assets/source28-ground/fhr-profile.json",
+        "../thunder-ice-fatalis/build/assets/source28-ground/native-world-readback.json",
+        "猎人时钟与专用解除.md"
+      ],
+      "verified_host": {
+        "original_quest": 23649,
+        "gu_quest": 11023649,
+        "source_species": 167,
+        "pac": [
+          96,
+          140
+        ],
+        "source_row": 28,
+        "hde": 20,
+        "hts": 18,
+        "kind": "ground",
+        "actual_source_status": 23
+      },
+      "no_resistance": {
+        "source_ticks": 1800,
+        "first_hp_step": 150,
+        "last_hp_step": 1798,
+        "step_interval": 8,
+        "hp_each": 1,
+        "requests": 207,
+        "effective_defense": 1
+      },
+      "lifetime": "真实 FHT1 源步；仅首次 APPLIED 启动，不由 RETAINED 重置；每次请求只认同世代真实实扣1HP，撤层不改基础防御。",
+      "recovery": "到期、同生命离场/死亡，以及 GU #30674 特效药（原 #10674）经正常原生饮用实际耗用 1 件后的专解。",
+      "protection": "FHN1 优先使用已有 FHP1，其次共享 FHP2。FHA1 使用共享 FHP2；仅 FHP1/FHP2 均未注册、且同任务同怪物实例已登记 FHN1 坏毒规则时，可走活体本地猎人的原有 GU 兼容支路。原作专属抵抗须由提供方实证。",
+      "blocked": [
+        "雷番/FHL1宿主仍缺 FHP1 绑定；以后 FHE1 可由真实命中/独立接触适配提供现有资格，不需专门移植一个新的 FHP1",
+        "专解道具的任务取得与两端手测",
+        "带耐性变体和续中原作语义"
+      ],
+      "effect_api": "FHE1/BRKP reuses the existing stock-GU damage and effective defense path; no-resistance route. FHT1.bind_cure verifies a genuinely consumed dedicated item."
+    },
+    {
+      "id": "elzelion_freeze",
+      "name": "灼零专属冻结（普通及极型按实际源攻击资格）",
+      "key": null,
+      "rule_path": "FHE1",
+      "effect_key": "ELZF",
+      "effect_api": "FHE1 monster-confirmed ground route plus FWS1 world observation share the original clip controller, FFV1, and FHS1 active/remove; real private clips required.",
+      "port": "original_runtime_chain",
+      "source_masks": [
+        "0x00800000"
+      ],
+      "evidence": [
+        "../elzelion/normal-R31/evidence/ordinary-freeze-exit.json",
+        "../GU共享开发包/monster-audit/profiles/elzelion-normal.toml",
+        "../GU共享开发包/给Dot的猎人动作定位指令.md"
+      ],
+      "verified_host": {
+        "original_quest": 23626,
+        "gu_quest": 11023626,
+        "source_species": 166,
+        "source_row": 19,
+        "hde": 24,
+        "source_hit_parameter": 20
+      },
+      "source": {
+        "entry": "2:A5/2:AB",
+        "initial_clip": "1046/1246 (em166 专用；通用表请求0x4AA不是最终播放)",
+        "natural_remaining": 240,
+        "input_subcounter": 10,
+        "qualified_extra_decay": 5,
+        "recovery": "2:AD / 1047/1247 / FX 3505 selector17",
+        "native_resolution": {
+          "entry_points": [
+            "2:A5/10A16AD0",
+            "2:AB/10A16950"
+          ],
+          "owner_remap": "10A15E30 uses actual em166, slot 0x4AA -> 0x416 (1046)",
+          "private_loader": "10A92E00 -> 108FDC80 takes slotted owner+0x62F; +200 upper, no plcom +100",
+          "group_positions": [
+            [
+              0,
+              46
+            ],
+            [
+              2,
+              46
+            ],
+            [
+              0,
+              47
+            ],
+            [
+              2,
+              47
+            ]
+          ],
+          "team_readback": {
+            "status": "桌面已实读定位；尚未发现本工作树的独立可转换实物",
+            "member_zero_based": 2,
+            "member_bytes": 2255412,
+            "group_capacities": [100, 100, 100, 100, 0],
+            "variants_compared": ["em166", "em166_d", "em166-hd", "em166_d-hd"],
+            "identical_member_and_slots_per_report": true,
+            "clips": [
+              {"motion": 1046, "group": 0, "slot": 46, "tracks": 9, "bytes": 968},
+              {"motion": 1047, "group": 0, "slot": 47, "tracks": 9, "bytes": 3840},
+              {"motion": 1246, "group": 2, "slot": 46, "tracks": 12, "bytes": 1172},
+              {"motion": 1247, "group": 2, "slot": 47, "tracks": 12, "bytes": 6404}
+            ]
+          },
+          "airborne": "2:AB owns falling and real ground transition, not a synonym or substitute for 2:A5",
+          "guards": "original local owner/read checks and parity in 10A11370; no guessed armor immunity"
+        }
+      },
+      "protection": "原保护与当前GU玩家真装备资格仍未配好；不借绝冻、普通雪人、结晶或同号GU冰。FHE1 直接接收怪物确认的真实同生命命中与原资格。",
+      "lifetime": "以真实猎人更新，原计240；原合格输入短门每10次减5。命中参数20不作时间。",
+      "recovery": "原时钟耗尽才进入2:AD，须真实原恢复动作及退出回执；暂不生成可启用规则。",
+      "blocked": [
+        "原始成员2及四槽已由桌面实读定位。共享工程尚缺已落盘、可直接读取的独立 MOT/AAN、四份原片或已有 GU 私有 LMT/ARC；有实物后再核原SHA、循环、猎人rig与上下体，不能从统计报告还原轨道。",
+        "活跃2:A5/2:AB原状态必须反映实际控制器接管、对应原片已起播且同局同生命。2:AD最终片须真结束，死亡/离区/真实抢占另清理。",
+        "SDK MWS1 class2真实接触结果只有上次碰撞目标字节；FHR现有settle 按独立HDE行、攻击生成世代和真实守势/正HP差确认，不接class2单字节或组内猜serial。",
+        "如果需要进来时空中，使用2:AB经原坐标速度到真实脚底碰撞路线。原输入/抗性不明确时 fail closed；不得用固定倒计时假落地或普通冻结代替。"
+      ],
+      "extreme_source": {
+        "qu_55583_and_55714": [
+          {
+            "row": 19,
+            "source_mask": "0x00800000",
+            "source_hit_param": 20,
+            "raw": "00002c00500002000000580000e0328013000000000080001400000001000000000a000000000000"
+          },
+          {
+            "row": 20,
+            "source_mask": "0x00800000",
+            "source_hit_param": 20,
+            "raw": "00003200000001000000540000e02804000000000000800014000000010000000000000000000000"
+          },
+          {
+            "row": 74,
+            "source_mask": "0x00800000",
+            "source_hit_param": 20,
+            "raw": "06000a00500002000000501000e0320136000000000080001400000001000000000a000000000000"
+          },
+          {
+            "row": 75,
+            "source_mask": "0x00000000",
+            "source_hit_param": 0,
+            "raw": "06000a00500002000000501000e0320437000000000000000000000001000000000a000000000000"
+          }
+        ],
+        "verified": "3:22 的 #19 独立会真实碰撞，从原同批命中序号；#20虽有冻结位，shape组为空，不能宣称真接触。3:28 M125 F60–72 每批中#74会损伤并带冻结；#75无冻结。两条动作不共享不同波次序号。"
+      }
+    },
+    {
+      "id": "frostbite",
+      "name": "冻伤",
+      "key": null,
+      "effect_key": "DURF",
+      "port": "joint_trial",
+      "rule_path": "FHE1",
+      "source_masks": [],
+      "evidence": [
+        "MHF 132 0x4000 写入 +0xD3A，81743CF4 正剂量重设 +0xD3C 5400，81838EE0 作抗性减时",
+        "MHF 81843580/818439EC 实耗乘二，8184410C 耐力上限时间扣减乘二，811FBE9A 汤药解除分支",
+        "GU 2A3F6C 共用水特大耐力结算，2A5B88 上限自然衰减，2FB098 实扣后进入原生收尾。"
+      ],
+      "protection": "FHP2 可供应冬将军、冻结耐性和减时百分比。标准 GU 无对应辿异技能时按原装兼容。",
+      "blocked": [
+        "原作冻伤专属呈现与 Windows、Switch 游戏内验收待核",
+        "其他怪物的 0x4000 必须由其入口单独确认来源，不按全局通用 mask 路由"
+      ],
+      "source_binding": {
+        "species": 132,
+        "mask": "0x00004000",
+        "lifetime_steps": 5400
+      },
+      "recovery": "GU 热饮 24、强走药 15、强走药大 16，核实实际饮用扣 1 后解除且该次不发增益。"
+    },
+    {
+      "id": "absolute_freeze",
+      "name": "绝冻",
+      "key": null,
+      "port": "driver_waits_for_proof",
+      "source_masks": [],
+      "evidence": [
+        "mhfpac 文字对照 [004147],[011729]（耐绝冻专属名称）",
+        "SDT 家族145第15、24行反应152中的源命中字段，两份明文一致；同掩码其他行须另证",
+        "https://w.atwiki.jp/giurasu/pages/1186.html",
+        "https://w.atwiki.jp/giurasu/pages/1189.html",
+        "Vita 817FF0E0 / 2:A8 地面保留姿态，原样回落到 0:6 或真实HP归零"
+      ],
+      "protection": "耐绝冻会缩短冻结并免除解除时的强制力尽，仍会进入冻结。普通冻结耐性不覆盖。",
+      "blocked": [
+        "待第二区第三形态怪物的真实招式适配与 Windows、Switch 手测",
+        "空中沿 GU 同源原生受击下落，原 plcom26 专属空中片未替换。em145 原声样本尚缺，FRK1 不随包提供真实技能所有者。"
+      ],
+      "effect_key": "ABFZ",
+      "rule_path": "FHE1",
+      "source": {
+        "species": 145,
+        "phase": "天廊第二区复活后的第3形态",
+        "hit_family": 145,
+        "hits": [
+          {
+            "row": 15,
+            "raw": "080016001e0098000000140200e01e81020000000040100032000000010100000000000000000000"
+          },
+          {
+            "row": 24,
+            "raw": "0a0016001e0098000000140200e01e81020000000040100032000000010100000000000000000000"
+          }
+        ],
+        "skill": {
+          "pointer": 2344,
+          "row": 22,
+          "stride": 68,
+          "unprotected_steps": 300,
+          "raw": "030000000000000000000000000000000000000000000000000000000000000000000000f0000000960000003c0000000000000000000000000000000000000000000000"
+        },
+        "presentation": {
+          "bank": 1167,
+          "selectors": [
+            32,
+            33,
+            34,
+            37,
+            43,
+            47,
+            48
+          ],
+          "segments_by_tier": [
+            6,
+            6,
+            5,
+            4
+          ],
+          "converted_resource": "assets/absolute_freeze_fx.arc"
+        }
+      },
+      "recovery": "时间结束后正常碎裂。耐绝冻1–3档交还控制并保留生命，0档走原生力尽；具资格且技能供方确实消费护持时 FRK1 提交原生满血恢复。外部中断只取消控制和自有粒子。",
+      "application": "FHA1"
+    },
+    {
+      "id": "magnetism",
+      "name": "磁力异常",
+      "key": null,
+      "port": "driver_waits_for_proof",
+      "source_masks": [],
+      "evidence": [
+        "mhfpac 文字对照 [004097]",
+        "Vita 8183F4DE 搬运SDT命中行，payload+0x6E来自攻击行+6；族99基准以0掩码演示。",
+        "Vita 816F79C8/7A9A 标记1800与81838EE0通用减时；816F5EA4按实际selector给脉冲。",
+        "Vita 818228B2 原红血4398清+3434；8181DAE2→817C65F8为技能459青魂实命中解除。",
+        "81D8B3BA 的标记、同区活跃极龙、特定变体怒态、动作门及水平距离 >1100，进入后原道具资格拒绝。原99:48/49球半径1100与场外作用单列。"
+      ],
+      "protection": "FHP2 真磁力耐性和包含它的免疫拒绝；正常0，弱点-1在68/69/72/92入脉冲幅度乘2。environment为真实原通用减时百分比。",
+      "blocked": [
+        "怪物招式真实适配及实际补给任务接入；共享注册的红血可由任务补给表引用。",
+        "持续磁场原牵引精确参数、原会心增益、按地材附加的3512和原#122/#123相机几何。GU以原曲线驱动画面边缘等效叠层。",
+        "青魂真实技能所有者及广域红血远端扣包回执待接。Windows/Switch未手测。"
+      ],
+      "source": {
+        "source_actors": [
+          99,
+          108,
+          123
+        ],
+        "execution": "8180EF8E 的脉冲按原步积分。FMP1 保留 X/Z，FMP2 在真实地图零平面映射存在时补原向量 Y；原近端吸附只改变 X/Z。",
+        "non_equivalence": "Native SDT family99 (62 rows) and108 (19 rows) have no matching 0x2000 status. Current directory has no base family123. 0x2000 writes a different +3200/+3202 effect.",
+        "hit_family": 99,
+        "hit_kind": "magnetic_payload",
+        "selectors": {
+          "marks": [
+            64,
+            81
+          ],
+          "unmarked_pulses": [
+            65,
+            66
+          ],
+          "marked_pulses": [
+            68,
+            69,
+            72,
+            92
+          ]
+        },
+        "raw_pulse_sample": {
+          "65": [
+            1,
+            0.75
+          ],
+          "66": [
+            -10,
+            0.75
+          ],
+          "66_bonus": [
+            -10,
+            12.0
+          ],
+          "68": [
+            1,
+            5.0
+          ],
+          "69": [
+            -10,
+            7.0
+          ],
+          "72": [
+            1,
+            3.5
+          ],
+          "92": [
+            1,
+            10.5
+          ]
+        },
+        "cure_item": {
+          "source_id": 4398,
+          "gu_custom_id": 24398,
+          "source_carry": 99,
+          "source_sell": 60000
+        },
+        "hits": [
+          {
+            "row": 7,
+            "raw": "00006300000044000000540000003201070000000000000000000000000500000014000000000000"
+          },
+          {
+            "row": 8,
+            "raw": "08000a003c0051000000500100003221080000000000000000000000140500000014000000000000"
+          },
+          {
+            "row": 19,
+            "raw": "00000a00000040000000940000e028211300ff000000000000000000000500000000000000000000"
+          },
+          {
+            "row": 48,
+            "raw": "00001400000041000000540000e00a013000ff000000000000000000000000000000000000000000"
+          },
+          {
+            "row": 49,
+            "raw": "00002800000042000000540000e00a013100ff000000000000000000000000000000000000000000"
+          },
+          {
+            "row": 50,
+            "raw": "000014002d0002000000520000e01e21320000000000000000000000010500000014000000000000"
+          }
+        ],
+        "field": {
+          "family": 99,
+          "qualifier": "0x81d8b3ba",
+          "capability": "0x816b2c8c",
+          "item_gate": "0x81841e5c",
+          "range_source": 1100,
+          "range_comparison": ">",
+          "excluded_groups": [
+            2,
+            6
+          ],
+          "excluded_motion": 1106,
+          "discrete_rows": [
+            48,
+            49
+          ],
+          "discrete_shape_joint": 127,
+          "discrete_shape_radius": 1100,
+          "passive_pull_confirmed": false,
+          "gu_pull_distance_per_source_step": 0.25,
+          "gu_pull_source_hz": 30,
+          "gu_pull_clamp_to_inner_boundary": true
+        },
+        "original_presentation": {
+          "rukodiora": [
+            "342:6",
+            "1006:14",
+            "1006:15",
+            "1009:3"
+          ],
+          "leviore": [
+            "1006:14",
+            "1006:15",
+            "1009:3"
+          ],
+          "gougarf": [
+            "1080:10",
+            "1081:14"
+          ],
+          "common_mark_sound": "common01.snd #97",
+          "type19": {
+            "setup": "0x81faed40",
+            "draw": "0x81fafd6c",
+            "shared_model": 74,
+            "layer_source_steps": [
+              48,
+              43,
+              52
+            ],
+            "travel_curve_ids": [
+              130,
+              133,
+              136
+            ],
+            "gain": "1.3333 * 0.5 * clamp(abs(source_speed)/60,0.1,1)",
+            "color": "0x81f82270 area and material tables; FMC1 authoritative room sample"
+          },
+          "field_overlay": {
+            "source_models": [
+              122,
+              123
+            ],
+            "render": "GU Forge HUD peripheral equivalent; original exposure and color curves",
+            "source_increment": 20,
+            "inner_color_steps": 360
+          },
+          "terrain_3512": {
+            "source_raw_stages": [
+              64,
+              65
+            ],
+            "material_selectors": "2..10 -> 0..8",
+            "available": false
+          }
+        }
+      },
+      "effect_key": "MAGN",
+      "rule_path": "FHE1",
+      "application": "FHA1/FMP1/FMP2",
+      "recovery": "标记自然到期。原大巌竜の紅血4398绑定GU自定义24398，实际实扣后清标记，已触发脉冲继续独立计时。原青魂459是有技能的真实队友命中，不接受普通友伤。"
+    },
+    {
+      "id": "darkness",
+      "name": "黑暗（暗闇）",
+      "key": null,
+      "rule_path": "FHE1",
+      "effect_key": "DARK",
+      "port": "original_runtime_chain",
+      "source_masks": [
+        "0x20000"
+      ],
+      "effect_api": "FHE1/DARK clock and original two-layer alpha; never activates without a real FDP1 presenter for original viewport layers.",
+      "evidence": [
+        "https://www.famitsu.com/news/201404/23052098.html",
+        "../reference/mhfz/out/decompiled.c",
+        "F:/MHF cn/text_inspection/client_decoded/mhfsdt.bin"
+      ],
+      "attack_rows": {
+        "family": 125,
+        "steps": {
+          "900": [
+            20,
+            21,
+            38,
+            39,
+            71
+          ],
+          "300": [
+            80
+          ]
+        }
+      },
+      "layers": [
+        {
+          "index": 1,
+          "offset": 3136,
+          "raw": "000061c4000000000000000000004043a1030000530000001e00000008070000",
+          "max_alpha": 192,
+          "ramp_steps": 30,
+          "mesh": 83,
+          "source_color": "0x000000",
+          "asset_group": 929
+        },
+        {
+          "index": 2,
+          "offset": 3168,
+          "raw": "000061c400000000000080440000c042a1030000540000001e00000008070000",
+          "max_alpha": 96,
+          "ramp_steps": 30,
+          "mesh": 84,
+          "source_color": "0xffffff",
+          "asset_group": 929
+        }
+      ],
+      "source": "816F42C6 写猎人+4000并启动两层；原计时817D14DC；81EC19A6/81EC19C0→81EC17FA从原表读取颜色和渐入参数；81EC24F4自然淡出并清层。黑层RGB=0，引导白层RGB=0xffffff。",
+      "blocked": [
+        "原组929下的叠加几何83/84尚未证明可用，暂无读取实际 GU 视口的 FDP1 供方。不用整屏黑或伪范围替代。",
+        "原可食用解法未经库存 / 行为真回执确认，当前仅有自然计时和生命周期，不能断言原版没有道具解。"
+      ],
+      "original_presentation": {
+        "resource_lookup_key": 929,
+        "draw_indices": [
+          83,
+          84
+        ],
+        "rejected": "Fmod effect.bin root member0 model item83 is non-planar 77 vertices; item84 9 points. Another pair at member14 contains nonplanar 66/70 vertices. The original +144 resource selector 929 is a separate resource loaded via 81F609F2, not a mesh/texture index in that archive."
+      }
+    },
+    {
+      "id": "drunkenness",
+      "name": "泥醉",
+      "key": null,
+      "port": "source_text_only",
+      "source_masks": [],
+      "evidence": [
+        "mhfpac 文字对照 [004095]"
+      ],
+      "protection": "原说明有无效与持续变化；无实际条件不能绑定普通混乱。",
+      "blocked": [
+        "原命中、输入/行为限制、计时、解除和GU实现"
+      ]
+    },
+    {
+      "id": "acid_corrosion",
+      "name": "强酸腐蚀（待分域）",
+      "key": null,
+      "port": "source_text_only",
+      "source_masks": [],
+      "evidence": [
+        "mhfpac 文字对照 [002029]"
+      ],
+      "protection": "原文字区别毒与腐蚀武具，不能用坏毒降防冒充，不据此断定独立状态。",
+      "blocked": [
+        "实际命中字段、作用对象、装备与有效防御是否分别变化、到期和恢复"
+      ]
+    },
+    {
+      "id": "mi_ru_restraint",
+      "name": "黑狐专属拘束",
+      "key": null,
+      "port": "reaction_not_status",
+      "source_masks": [],
+      "evidence": [
+        "../mi-ru/当前进度.md",
+        "当前进度.md"
+      ],
+      "lifetime": "M136 F156 只认真实源2:B4，F200落空；M131 F18 另查同区猎人的真实源2:74，各自独立。",
+      "blocked": [
+        "GU 受击动作生产、拘束拥有权、挣脱/中断/完成回执；不登记为普通异常。"
+      ]
+    },
+    {
+      "id": "ice_fatalis_override29",
+      "name": "皇冰特殊反击",
+      "key": null,
+      "port": "reaction_not_status",
+      "source_masks": [],
+      "evidence": [
+        "../ice-fatalis/当前进度.md"
+      ],
+      "lifetime": "真命中/格挡→真正的猎人受击状态→击飞/落地/追击须同实例验证。",
+      "blocked": [
+        "攻击行到实际命中／守势／反应的完整归属；不假登记状态。"
+      ]
+    },
+    {
+      "id": "zenith_venom",
+      "name": "辿异猛毒／超毒",
+      "key": "ZNTP",
+      "port": "driver_waits_for_proof",
+      "effect_api": "FHA1 接受怪物确认的真实原作接触与档位；无 FHP2 时由共享包读取活体与抗毒液护持，FHP2 已注册则按同生命真实抵抗回执。保留 FHE1 和 FHL1。",
+      "source_masks": [
+        "0x2"
+      ],
+      "shared_source_mask": true,
+      "rule_path": "FHL1",
+      "accepted_kind": [
+        "body",
+        "ground",
+        "projectile"
+      ],
+      "evidence": [
+        "F:/MHF cn/text_inspection/quest_decoded/23481d0.bin",
+        "https://blog.ja.playstation.com/2016/10/07/20161007-mhfz/",
+        "https://blog.ja.playstation.com/2018/05/30/20180530-mhfz/",
+        "../reference/mhfz/out/decompiled.c"
+      ],
+      "source_hosts": [
+        {
+          "species": 80,
+          "name": "辿异棘龙",
+          "tasks": [
+            23480,
+            23481,
+            23482,
+            23483
+          ],
+          "hit": "816F42C6→811A2D2E→816F1970"
+        },
+        {
+          "species": 142,
+          "name": "辿异怒貌龙",
+          "tasks": [
+            23668,
+            23669,
+            23670,
+            23671
+          ],
+          "hit": "816F42C6→81053D86→816F17E6"
+        }
+      ],
+      "source": {
+        "ward": {
+          "aux_family": 999,
+          "aux_row": 31,
+          "raw": "9a99193f0000004000000000000000001e000000100000008403000000000000",
+          "duration_steps": 900
+        },
+        "masks": "0x2 是毒族共用位，只有真实辿异与来源对象检查才是猛毒；状态拥有旗标0x80000040不是SDT掩码",
+        "sdt_sha256": "2f0caea10b8b980bc175ec99072576128827178a22ec3af6d82c439875a2fe91",
+        "sdt_parameter_family": 999,
+        "tier_rows": [
+          {
+            "tier": 0,
+            "entry": 32,
+            "offset": 4128,
+            "interval": 30,
+            "damage": 4,
+            "raw": "00000000000000000000000000000000000000001e0000000400000000000000"
+          },
+          {
+            "tier": 1,
+            "entry": 24,
+            "offset": 3872,
+            "interval": 30,
+            "damage": 6,
+            "raw": "00000000000000000000000000000000000000001e0000000600000002000000"
+          },
+          {
+            "tier": 2,
+            "entry": 25,
+            "offset": 3904,
+            "interval": 26,
+            "damage": 8,
+            "raw": "00000000000000000000000000000000000000001a0000000800000002000000"
+          },
+          {
+            "tier": 3,
+            "entry": 26,
+            "offset": 3936,
+            "interval": 22,
+            "damage": 10,
+            "raw": "0000000000000000000000000000000000000000160000000a00000000000000"
+          }
+        ],
+        "dose_increase": 50,
+        "protection_period_multiplier": 2,
+        "protection_damage_divisor": 2,
+        "tick": "817D14DC→817C70BC",
+        "source_cleanup": "额度耗尽、原防护1832为有效值、原场景/生命清理"
+      },
+      "lifetime": "每次合格命中增加50次剩余剂量并重置首扣间隔；独立于普通毒和雷番坏毒、无坏毒防御1；周期随原档与当前真实强化耐毒资格分支变化。",
+      "protection": "真正的辿异任务档和源物种/攻击归属、同生命本区、当次真实未格挡伤害，以及现时防护/抗毒液免疫和技能分支。原值判定不从GU毒免对号。",
+      "recovery": "常规扣完、真实退出/死亡，以及 GU #33607 抗毒液（原 #13607）经正常原生饮用实际耗用 1 件后，清除猛毒并授予 900 原步护持。",
+      "blocked": [
+        "怪物接入端尚未提供棘/怒貌真实命中或独立真实接触；共用效果本身不以特定怪物/判定行作为构建和使用条件",
+        "抗毒液的任务取得、广域和两端手测；猛毒适用的原作资格提供方待补",
+        "原棘龙毒雾在81847E70是独立空间路由，不能伪造HDE扣血",
+        "祖系普通毒、同名雷番坏毒绝不互借"
+      ]
+    },
+    {
+      "id": "zenith_crystal_paralysis",
+      "name": "辿异尾晶蝎结晶麻痹／結晶麻痺やられ",
+      "key": null,
+      "rule_path": "FHE1",
+      "effect_key": "ZCPA",
+      "port": "original_runtime_chain",
+      "effect_api": "FHE1/ZCPA: recurrent controller and original motion ready, waits for actual initial paralysis, release, source phase and RNG provider; not initial paralysis.",
+      "source_masks": [],
+      "observed_attack_mask": "0x10000000",
+      "evidence": [
+        "F:/MHF cn/text_inspection/quest_decoded/23539d0.bin",
+        "https://blog.ja.playstation.com/2017/01/27/20170127-mhfz/",
+        "../reference/mhfz/out/decompiled.c",
+        "dist/status-support/optional-unregistered-resources/zenith-crystal-paralysis-readback.json"
+      ],
+      "source_hosts": [
+        {
+          "species": 83,
+          "name": "辿异尾晶蝎",
+          "tasks": [
+            23536,
+            23537,
+            23538,
+            23539
+          ]
+        }
+      ],
+      "source": {
+        "hit": "8183F4DE: actual zenith actor83, attack class8 row33 rewrites hit+124 to0x10000000；816F42C6→81743CF4把与初麻一起的剂量另交残留计量（不是黑狐结晶）",
+        "entry": "817CD994在真实初麻消退、无更高占用后消费+1840一次并把残留+1846设900",
+        "immunity": "81743CF4的8122A608(3)分支只清额外残留量，不能推定也免疫初麻",
+        "repeat": "817D14DC在原公共时钟%60==0且真实动作/猎人资格满足时，用原30%判词触发2:222 decimal/0xDE；不是每60步必麻",
+        "action": "8180A596动作表222→8180D6CA→81809CA2(mode4)，普通主层201/副层301、start0、blend0；只有原主层自然结束才回真实地面；原FX 0xdb1/0x0b与音87",
+        "release": "817D14DC自然到期，清+1846、+1842和独立原标志，817C65F8另含原通用清理"
+      },
+      "blocked": [
+        "实际初麻结算结束的 GU 生命/动作回执",
+        "原共享时钟相位与实际随机抽签/可控动作开始",
+        "源类8行33→实际GU HDE的源身份回执，及无扣HP放置晶触碰须另证",
+        "共享原201/301、私库注册和正常地面下真实末帧控制已接入；不包含初麻动作或特殊地形恢复，Windows/Switch 待手测"
+      ]
+    },
+    {
+      "id": "zenith_heavy_sleep",
+      "name": "辿异熟睡（眠鸟／Inagami）",
+      "key": null,
+      "effect_key": "ZSLP",
+      "port": "driver_waits_for_proof",
+      "source_masks": [
+        "0x2000000"
+      ],
+      "evidence": [
+        "原明文 SDT304／429；816F42C6→81818BF8 扩展+1838，81743CF4 处理+1836；睡眠强化时改走普通睡眠。",
+        "原常规地面 818143F0；81D9360E(74,0,199) EMD 表 +32=0、+34=720；同生命有效原生状态。",
+        "https://blog.ja.playstation.com/?p=5098",
+        "https://blog.ja.playstation.com/2017/11/22/20171122-mhfz/",
+        "dist/status-support/optional-unregistered-resources/zenith-heavy-sleep-readback.json"
+      ],
+      "blocked": [
+        "真实 GU 动作提供可验证命中／原版无伤害睡眠气体接触和原睡眠资格才会触发。",
+        "受击倒地／特殊步态原分支的四对动作到资源，不猜准入；装备状态和行动抢占不明时拒绝，不释放别人控制。",
+        "暂只接四个已知 GU 实体键；原外设完整按键表、队友救助条件、眠鸟歌声期间掉血、花尾跟踪、专属视觉或原专用道具回执不在本共享常规地面分支内。",
+        "Windows 离线静态，Switch 待实测；猎人状态输入与同区怪物追击尚无实机回执。"
+      ],
+      "rule_path": "FHE1",
+      "source": {
+        "attack_families": [
+          {
+            "family": 304,
+            "positive": [
+              {
+                "row": 5,
+                "raw": "0a000a00140001000000940000e0280103000000000000021e00000001050000000a000000000000"
+              },
+              {
+                "row": 6,
+                "raw": "0a000a000a0001000000940000e0280104000000000000021e00000001050000000a000000000000"
+              },
+              {
+                "row": 7,
+                "raw": "000028000a0001000000940000e0280105000000000000021e00000001050000000a000000000000"
+              },
+              {
+                "row": 8,
+                "raw": "0a000a00140001000000940000e0280106000000000000021e00000001050000000a000000000000"
+              },
+              {
+                "row": 11,
+                "raw": "000028000a0001000000940000e0280109000000000000021e00000001050000000a000000000000"
+              },
+              {
+                "row": 13,
+                "raw": "0a00a4010a0001000000940000e028010a000000000000021e00000001050000000a000000000000"
+              },
+              {
+                "row": 15,
+                "raw": "08000a000a0001000000940000e028010d000000000000021e00000001050000000a000000000000"
+              },
+              {
+                "row": 16,
+                "raw": "040014000a0001000000940000e028010e000000000000021e00000001050000000a000000000000"
+              },
+              {
+                "row": 19,
+                "raw": "000028000a0001000000940000e0280105000000000000021e00000001050000000a000000000000"
+              },
+              {
+                "row": 21,
+                "raw": "0a000c000a0001000000940000e0280112000000000000021e00000001050000000a000000000000"
+              },
+              {
+                "row": 27,
+                "raw": "10000a000a0001000000940000e0280117000000000000021e00000001050000000a000000000000"
+              },
+              {
+                "row": 28,
+                "raw": "0a000a000a0001000000940000e0280118000000000000021e00000001050000000a000000000000"
+              },
+              {
+                "row": 29,
+                "raw": "04003c000a0001000000940000e0280119000000000000021e00000001050000000a000000000000"
+              },
+              {
+                "row": 30,
+                "raw": "04003c000a0001000000940000e0280119000000000000021e00000001050000000a000000000000"
+              },
+              {
+                "row": 31,
+                "raw": "000028000a0001000000940000e0280100000000000000021e00000001050000000a000000000000"
+              },
+              {
+                "row": 32,
+                "raw": "0000b4000a0001000000940000e028011a000000000000021e00000001050000000a000000000000"
+              },
+              {
+                "row": 33,
+                "raw": "000028000a0001000000940000e028011c000000000000021e00000001050000000a000000000000"
+              },
+              {
+                "row": 34,
+                "raw": "00002c010a0001000000940000e028011d000000000000021e00000001050000000a000000000000"
+              },
+              {
+                "row": 35,
+                "raw": "000028000a0001000000940000e028011f000000000000021e00000001050000000a000000000000"
+              },
+              {
+                "row": 36,
+                "raw": "0c000a000a0001000000940000e0280120000000000000021e00000001050000000a000000000000"
+              },
+              {
+                "row": 37,
+                "raw": "0a001e000a0001000000940000e0280121000000000000021e00000001050000000a000000000000"
+              }
+            ]
+          },
+          {
+            "family": 429,
+            "positive": [
+              {
+                "row": 5,
+                "raw": "04000a004b000100000094000000280103000000000000021e00000008050000000a000000000000"
+              },
+              {
+                "row": 8,
+                "raw": "020088001e000100000092000000280105000000000000021e00000008050000000a000000000000"
+              },
+              {
+                "row": 15,
+                "raw": "0000e7033c00010000009200000028010b000000000000021e00000008050000000a000000000000"
+              },
+              {
+                "row": 16,
+                "raw": "06000a003c00d20000009400000028010c000000000000021e00000008050000000a000000000000"
+              }
+            ]
+          }
+        ],
+        "sleep_time": {
+          "species": 74,
+          "row": 199,
+          "doze": 0,
+          "sleep": 720,
+          "raw": "0000803f0000803f0000803f0000803f000000000000000000000000000000000000d00200000000"
+        },
+        "controller": [
+          {
+            "slot": 0,
+            "source": [
+              235,
+              335
+            ],
+            "start": 0,
+            "blend": 2,
+            "loop": 0
+          },
+          {
+            "slot": 1,
+            "source": [
+              210,
+              310
+            ],
+            "start": 128,
+            "blend": 7,
+            "loop": 168
+          },
+          {
+            "slot": 2,
+            "source": [
+              207,
+              307
+            ],
+            "start": 0,
+            "blend": 5,
+            "loop": null
+          }
+        ],
+        "input_repeat_source_steps": 3
+      },
+      "protection": "真原睡眠强化转普通眠，当前共享不模拟该原分支；不得和普通睡眠并施。只接受已证明无该保护并能进入常规地面的正源载荷。"
+    },
+    {
+      "id": "zenith_fire_xl",
+      "name": "火属性异常特大",
+      "key": null,
+      "rule_path": "FHE1",
+      "effect_key": "ZFIR",
+      "effect_api": "FHE1/ZFIR and FFH1 share source-time cadence and confirmed health, red endpoint and effective cap accounting.",
+      "port": "original_runtime_chain",
+      "source_masks": [],
+      "evidence": [
+        "普通明文SDT aux999与原统一入口816AEDCC",
+        "816ADF10 按实际燃烧档读999:93–96，周期10/5/3/2以原全局16位相位取模，每周期2；原场怪物经810F00B2/810F00DC确认em166和原强度54/55时，覆盖为档2/3。源上限减少后严格大于40才调用81842DAE：43→41，42→40不写，不以40钳位替代。当前HP扣减与上限更新各走真实原生接口。"
+      ],
+      "blocked": [
+        "FFH1 仍需真实全局周期相位、动作门和源强度；缺失时 FHE1 返回 NO_DRIVER。GU HP／红条／有效上限结算由共享端完成。",
+        "怪物项目提供同生命真命中、实际辿异火资格和当前火抗。"
+      ],
+      "source": {
+        "cadence": [
+          {
+            "aux_family": 999,
+            "aux_row": 93,
+            "raw": "000000000000000000000000000000000a000000020000000000000000000000",
+            "period": 10,
+            "damage": 2
+          },
+          {
+            "aux_family": 999,
+            "aux_row": 94,
+            "raw": "0000000000000000000000000000000005000000020000000000000000000000",
+            "period": 5,
+            "damage": 2
+          },
+          {
+            "aux_family": 999,
+            "aux_row": 95,
+            "raw": "0000000000000000000000000000000003000000020000000000000000000000",
+            "period": 3,
+            "damage": 2
+          },
+          {
+            "aux_family": 999,
+            "aux_row": 96,
+            "raw": "0000000000000000000000000000000002000000020000000000000000000000",
+            "period": 2,
+            "damage": 2
+          }
+        ],
+        "aux_family": 999,
+        "aux_row": 19,
+        "raw": "00005c42000000000000000000000000c2010000000000000000000028000000",
+        "duration_steps": 450,
+        "resist_threshold": 55.0,
+        "hunter_runtime_flag": "0x80000001",
+        "input_scope": "816AECCA 仅在真实 em166 与原任务资格成立时开放相应属性；816AEDCC 检查真实触发、状态与抗性<55。该状态位不是SDT攻击标志或命中回执。"
+      }
+    },
+    {
+      "id": "zenith_water_xl",
+      "name": "水属性异常特大",
+      "key": null,
+      "rule_path": "FHE1",
+      "effect_key": "ZWTR",
+      "port": "original_runtime_chain",
+      "source_masks": [],
+      "evidence": [
+        "普通明文SDT aux999与原统一入口816AEDCC",
+        "816AEDCC 合格水特大命中先81812D3E(18000)削减强走相关计时，未进入时81843C20(-100)扣原耐力单位并清恢复余数；同态重复不重建时长/首击扣。",
+        "816AF882 从999:20 +8取0.125，在原正恢复入账前累计 Q12 余量。GU 2A3E50 在 2A3F6C 已应用连续时间倍率，尚未加到当前耐力，复用该入口并保留 GU 原钳位。"
+      ],
+      "blocked": [
+        "ZWTR 支持共享扣血与怪物确认的有效命中。原第三强走计时和特殊分支待补，通用 class2 自动识别另计。"
+      ],
+      "source": {
+        "aux_family": 999,
+        "aux_row": 20,
+        "raw": "00005c42000000000000003e0000000060090000000000000000000000000000",
+        "duration_steps": 2400,
+        "resist_threshold": 55.0,
+        "hunter_runtime_flag": "0x80000002",
+        "input_scope": "原入口查实际属性与特大资格；猎人运行时状态位，不是SDT攻击标志。"
+      }
+    },
+    {
+      "id": "zenith_thunder_xl",
+      "name": "雷属性异常特大／心脏麻痹",
+      "key": null,
+      "effect_key": "ZTHR",
+      "rule_path": "FHE1",
+      "port": "original_runtime_chain",
+      "source_masks": [],
+      "evidence": [
+        "Vita 816AEDCC case3→SDT999:22，816ADD52→0x80000008",
+        "PC 108C3D01 雷 0x40→元素3，108C4365 雷第二击反应173对应 2:C2",
+        "https://blog.ja.playstation.com/2016/10/28/20161028-mhfz/"
+      ],
+      "protection": "首次实际 GU 总雷抗55及以上免疫，时长1800原步。已有首段时的真实雷属性接续按原本分支进入失神候选。",
+      "recovery": "首段可使用 GU 原生打消果实 #305，确认真实扣一后解除；失神后原作需要同区真人按键救助。",
+      "blocked": [
+        "原 2:C2 私有倒地片、0:239/240 私有急救片、空中专用动作控制、原292帧终点和魂之再燃供方待接。"
+      ],
+      "source": {
+        "aux_family": 999,
+        "aux_row": 22,
+        "raw": "00005c4200000000000000000000000008070000000000000000000000000000",
+        "duration_steps": 1800,
+        "resist_threshold": 55.0,
+        "hunter_runtime_flag": "0x80000008",
+        "input_scope": "FHA1 0 首次或接续真特大雷命中；1 只接续实际雷属性命中。两者需要真实同一猎人接触。",
+        "element_index": 3,
+        "action_reaction": 173,
+        "collapse": {
+          "aux_family": 315,
+          "aux_row": 0,
+          "raw": "0000c03f0000000000000000000000001e0000000a000000c201000000000000",
+          "duration_cadence_original": 30,
+          "cap_loss_original": 10,
+          "rescue_distance_original": 80,
+          "lethal_pose_frame_original": 292,
+          "source_action": "2:C2"
+        },
+        "presentation": {
+          "particle_bank": 3016,
+          "selector": 1,
+          "source_particle_every": 10,
+          "common_sound": "common01.snd",
+          "cue": 81,
+          "source_sound_every": 20
+        },
+        "solo_delivery": "仅实证无其他真人同任务时，通过GU私有控制组借原生倒地1024到保持1010，真实到达保持才走原生力尽。原私有倒地片和292判点待接。",
+        "multiplayer_delivery": "同区至少一名同版真人双方确认就绪，收到倒地事件后按A急救。地面 GU 倒地1024和保持1010，急救 GU俯身2005，完成后原复苏216/316。持有期屏蔽普通受击，按原30步降低10点HP上限。未满足资格时保留首段。"
+      },
+      "application": "FHA1/ZTHR"
+    },
+    {
+      "id": "zenith_ice_xl",
+      "name": "冰属性异常特大",
+      "key": null,
+      "effect_key": "ZICE",
+      "rule_path": "FHE1",
+      "port": "driver_waits_for_proof",
+      "source_masks": [],
+      "evidence": [
+        "Vita 816AEDCC case2→SDT999:21，816ADD52→0x80000004",
+        "Vita 816AF584 +1688，999:21 +20/+24=2/2，奇原步扣2源耐力，归零反应186",
+        "PC 108C3D9E 冰 0x80→元素2，1086C469/47B/4CB–503 交叉确认周期/耗耐",
+        "反应186切 2:D5 模式12，817FED86 支持输入、300源步结束走普通站回"
+      ],
+      "blocked": [
+        "原冰特大渐进声画、空中独立冻结片以及跨端广域打消果实真实远端扣包归因待接。",
+        "需要真实辿异种或极灼零招式宿主接入，Windows 和 Switch 待手测。"
+      ],
+      "source": {
+        "aux_family": 999,
+        "aux_row": 21,
+        "raw": "00005c420000803f00000000000000009411000002000000020000005a000000",
+        "duration_steps": 4500,
+        "resist_threshold": 55.0,
+        "hunter_runtime_flag": "0x80000004",
+        "input_scope": "原入口查实际属性与特大资格；猎人运行时状态位，不是SDT攻击标志。",
+        "element_index": 2,
+        "passive_period": 2,
+        "passive_source_cost": 2,
+        "guard_steps": 90,
+        "action_reaction": 186
+      },
+      "application": "FHA1",
+      "protection": "读取 GU 同猎人装备合算冰抗槽25，55 及以上免疫。",
+      "recovery": "GU 打消果实 305 按真实使用扣包清除。地面被冻结后自然恢复或经同区真实队友近战破冰。经确认的解冻启动原90步防重施。"
+    },
+    {
+      "id": "zenith_dragon_xl",
+      "rule_path": "FHE1",
+      "effect_key": "ZDRG",
+      "effect_api": "FHE1/ZDRG and FDR1 share recovery gating, source timing and the proven special HP debit; actual recovery interception and special motion provider still required.",
+      "name": "龙属性异常特大",
+      "key": null,
+      "port": "original_runtime_chain",
+      "source_masks": [],
+      "evidence": [
+        "普通明文SDT aux999与原统一入口816AEDCC",
+        "816AF94C 有效时拒绝实恢复并用于原广域判断。816AF988 的专用处理原999:23 +4=−10实扣生命，播放408/508，不是原恢复量按倍率反伤。",
+        "PlayStation／Capcom公告说明一般拒疗：https://blog.ja.playstation.com/2017/08/30/20170830-mhfz/"
+      ],
+      "blocked": [
+        "已接 GU 2A451C 普通正 HP 和 2FAFC4 五处满血正写回。仍缺原专用动作及道具自用和同伴回复分流。"
+      ],
+      "source": {
+        "aux_family": 999,
+        "aux_row": 23,
+        "raw": "00005c42000020c1000000000000000094110000000000000000000000000000",
+        "duration_steps": 4500,
+        "resist_threshold": 55.0,
+        "hunter_runtime_flag": "0x80000010",
+        "input_scope": "原入口查实际属性与特大资格；猎人运行时状态位，不是SDT攻击标志。"
+      }
+    },
+    {
+      "id": "zenith_thorn_lightning_rod",
+      "name": "辿异针缠龙避雷针",
+      "key": null,
+      "port": "source_text_only",
+      "source_masks": [],
+      "evidence": [
+        "用户移植清单：针缠龙避雷针；不能从普通物种110族表掩码断定"
+      ],
+      "blocked": [
+        "实际针体来源、累积、落雷归属、动作与清除"
+      ]
+    },
+    {
+      "id": "frontier_darkness",
+      "name": "黑暗",
+      "key": null,
+      "port": "source_text_only",
+      "source_masks": [],
+      "evidence": [
+        "用户移植清单：黑暗"
+      ],
+      "blocked": [
+        "真实攻击、视野变化、保护与解除"
+      ]
+    },
+    {
+      "id": "frontier_dance_confusion",
+      "name": "跳舞混乱",
+      "key": null,
+      "port": "source_text_only",
+      "source_masks": [],
+      "evidence": [
+        "用户移植清单：跳舞混乱"
+      ],
+      "blocked": [
+        "确认源怪、原限制动作、计时与解除；不与泥醉合并"
+      ]
+    },
+    {
+      "id": "frontier_corrupted_dragon",
+      "name": "蚀龙",
+      "key": null,
+      "port": "original_runtime_chain",
+      "source_masks": [],
+      "evidence": [
+        "816F42C6 → 81E17CD4：原物种153，场景位3268=3、原碰撞类146行21/24/39/40/41/43/60/64/66；命中前猎人+3100小于SDT999:15 的20。",
+        "817C6DE0：原 SDT999:17 / 18；450源步不刷新、解除计数重置6；起始30步后每当剩余整除20会扣5HP。斩味原生818431FE(-10)，剩余整除30时调用。",
+        "817C6DE0 原龄>150且剩余整除60，原筛查30个背包槽，按源物品类和资格产生随机损失，存在优先消耗原物品208。8180D938 读取源道具动作实际结算后减少解除计数，非辿异治疗反伤。"
+      ],
+      "blocked": [
+        "GU 有真实结算 HP 与 set_sharpness_points，但没有符合原限制的完整背包快照/事务、物品208实际语义映射、实际原随机源和解除回执。适配依赖不齐，不施加残缺的蚀龙态。"
+      ]
+    }
+  ]
+}

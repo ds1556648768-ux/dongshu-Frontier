@@ -1,0 +1,33 @@
+name = "普通灼零龙"
+project = "elzelion"
+arc = "build/normal-R31/m16-local-t4-isolated/payload-nativeNX/arc/enemy/em166_00.arc"
+tag = "em166_00"
+layout = "lab"
+scope = "普通 m16 T4 离线候选，两条已记录原作样本。第47行的原反应3与旧转换2是已知差异，需确认运行时是否另行补偿"
+counts = { HDE = 27, BDD = 38, HTS = 17 }
+pending = ["源19的独立冻结标志及参数20，编号相同不能消项", "冰火双侧蓄能", "独立部位和原银行映射"]
+
+[[samples]]
+label = "源47，按原作目标比较"
+index = 11
+expect = { reaction = 3 }
+
+[[samples]]
+label = "源19，仅反应号"
+index = 24
+expect = { reaction = 2 }
+
+[delivery]
+package = "build/normal-R31/m16-local-t4-isolated"
+mod = "payload-nativeNX"
+native = "."
+manifest = "assembly-readback.json"
+hash_key = "files"
+nro_key = "candidate_nro"
+plugin = "gu_elzelion_normal_r31.nro"
+built = "build/normal-R31/gu_elzelion_normal_t4_wear_commit.stage.nro"
+arc = "em166_00.arc"
+quests = [11023626]
+requires = ["mhgu-sdk.nro"]
+tune = "em166_00_elzlab_tune"
+resident = "MHGU-1.4-Test/Windows-MHGURecomp/data/romfs/nativeNX/loc/arc/resident.arc"

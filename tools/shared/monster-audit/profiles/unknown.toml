@@ -1,0 +1,33 @@
+fx_profile = "fx/unknown.toml"
+name = "上级至天黑雌火 23605"
+project = "unknown-23605"
+arc = "release/em112_00.arc"
+tag = "em112_00"
+layout = "standard"
+scope = "候选表、绑定、既有碰撞和猎人反应报告"
+bindings = "release/em112_00.bindings.rs"
+collision = "release/collision-audit.csv"
+counts = { HDE = 107, BDD = 30, HTS = 63 }
+pending = ["运行时专属击飞及保护时长", "陷阱脱出与断尾前后实战表现"]
+essence = { offset = 60, stride = 10, field = 8, values = [2,4,4,3,3,1,1,1] }
+
+[[reports]]
+path = "release/hunter-reaction-audit.json"
+rows = "rows"
+index = "hde_row"
+complete = true
+fields = { reaction = "gu_hde_reaction", power = "gu_power", flags = "gu_flags_8_9_11", status_amount = "gu_status_amount" }
+
+[delivery]
+
+requires = ["mhgu-sdk.nro"]
+services = { "frontier_hunter_runtime.nro" = "dongshu::FrontierHunterV1" }
+build_map = { file="GU共享开发包/balance/build.py", variable="projects", key=11023605 }
+
+[delivery.health]
+quest = "q11023605.arc"
+hp_index_offset = 105
+tune = "em112_00_dttune"
+resident = "MHGU-1.4-Test/Windows-MHGURecomp/data/romfs/nativeNX/loc/arc/resident.arc"
+source_hp = 30000
+gates = [{ file="tail_sever.rs", op="<", value=6000 }]

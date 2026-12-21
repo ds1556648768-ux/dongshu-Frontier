@@ -1,0 +1,11 @@
+[standard]
+BDD = "enemy/hit_data/{tag}_bodydata"
+HDE = "enemy/hit_data/{tag}_attackdata"
+HTS = "enemy/hit_data/{tag}_hitsize"
+DTT = "enemy/data/{tag}_dttune"
+
+[lab]
+BDD = "enemy/hit_data/{tag}_elzlab_body"
+HDE = "enemy/hit_data/{tag}_elzlab_hde"
+HTS = "enemy/hit_data/{tag}_elzlab_hts"
+DTT = "enemy/data/{tag}_elzlab_tune"

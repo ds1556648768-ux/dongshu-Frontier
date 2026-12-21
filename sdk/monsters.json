@@ -1,0 +1,109 @@
+[
+  {
+    "root": "unknown-23605/fix-t6/plugin",
+    "entries": [
+      "lib.rs"
+    ],
+    "service": "HUNTER",
+    "passive": false,
+    "package": "15-unknown-23605"
+  },
+  {
+    "root": "mi-ru/plugin",
+    "entries": [
+      "lib.rs"
+    ],
+    "service": "HUNTER",
+    "passive": false,
+    "package": "16-mi-ru"
+  },
+  {
+    "root": "odibatorasu/plugin",
+    "entries": [
+      "lib.rs"
+    ],
+    "service": "HUNTER",
+    "passive": true,
+    "package": "odibatorasu-overlord"
+  },
+  {
+    "root": "elzelion/normal-R31/source",
+    "entries": [
+      "lib.rs"
+    ],
+    "service": "CONTACT",
+    "passive": false,
+    "package": "gu_elzelion_normal_r31_private"
+  },
+  {
+    "root": "elzelion/extreme-R32/source",
+    "entries": [
+      "lib.rs"
+    ],
+    "service": "CONTACT",
+    "passive": false,
+    "package": "gu_elzelion_extreme_r32_private"
+  },
+  {
+    "root": "ice-fatalis/ordinary-plugin",
+    "entries": [
+      "lib.rs"
+    ],
+    "service": "HUNTER",
+    "passive": false,
+    "package": "17-ice-fatalis-ordinary"
+  },
+  {
+    "root": "thunder-ice-fatalis/source",
+    "entries": [
+      "lib.rs"
+    ],
+    "service": "HUNTER",
+    "passive": true,
+    "package": "gu_thunder167_slay_candidate"
+  },
+  {
+    "root": "guanzorumu-extreme/plugin",
+    "entries": [
+      "lib.rs"
+    ],
+    "service": "HUNTER",
+    "passive": false,
+    "package": "guanzorumu-ambush"
+  },
+  {
+    "root": "shantien/content",
+    "entries": [
+      "native.rs"
+    ],
+    "service": "HUNTER",
+    "passive": true,
+    "package": "shantien-local-11023585"
+  },
+  {
+    "root": "em043_11-gold-deviljho/forge-host",
+    "entries": [
+      "original_leaf10.rs",
+      "internal_native_emc.rs"
+    ],
+    "service": "HUNTER",
+    "passive": true
+  },
+  {
+    "root": "zerureusu-174/plugin/host",
+    "entries": [
+      "lib.rs"
+    ],
+    "service": "HUNTER",
+    "passive": true
+  },
+  {
+    "root": "ice-fatalis/district2/host",
+    "entries": [
+      "lib.rs"
+    ],
+    "service": "HUNTER",
+    "passive": false,
+    "sample": "ice-district2-host"
+  }
+]

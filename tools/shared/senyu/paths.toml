@@ -1,0 +1,8 @@
+repo = "mhgu-mods"
+game = "F:/MHF cn/MHFCN_v1.0.1/MHFCN/Erupe"
+workshop = "F:/MHF cn/equipment_workshop"
+romfs = "MHGU-1.4-Test/Windows-MHGURecomp/data/romfs"
+mods = "MHGU-1.4-Test/Windows-MHGURecomp/mods"
+vita = "reference/mhfz/eboot.bin.elf"
+toolchain = "toolchain"
+rust = "nightly-x86_64-pc-windows-gnu"

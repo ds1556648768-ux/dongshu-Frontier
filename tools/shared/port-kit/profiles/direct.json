@@ -1,0 +1,20 @@
+{
+  "source": "F:/MHF cn/text_inspection/client_decoded/mhfemd.bin",
+  "source_sha256": "c0856f61d49ddcce994c1503bf2321d847b1becc4f75b3738101113b01c29877",
+  "direct_slots": [
+    208,
+    209
+  ],
+  "limits": [
+    450,
+    1000,
+    2700,
+    5000
+  ],
+  "valid_query": 221,
+  "target": 0,
+  "angle_queries": {},
+  "bindings": [],
+  "traces": [],
+  "opening": null
+}

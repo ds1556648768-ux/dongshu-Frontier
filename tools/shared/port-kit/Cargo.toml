@@ -1,0 +1,18 @@
+[package]
+name = "gu-port-kit"
+version = "0.1.0"
+edition = "2024"
+publish = false
+[[bin]]
+name = "gu-port-kit"
+path = "main.rs"
+[[bin]]
+name="hd-leaf-readback"
+path="leaf.rs"
+[dependencies]
+senyu-exact-selector = {path="../senyu/exact-selector"}
+anyhow = "1"
+mhfz-resource = {path="../../mhgu-mods/tools/mhfz-resource"}
+mhgu-resource = {path="../../mhgu-mods/crates/mhgu-resource"}
+monster-port = {path="../../mhgu-mods/tools/monster-port"}
+

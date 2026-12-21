@@ -1,0 +1,96 @@
+# Paths relative to the monster project. Launch coverage comes from the original attack and action reports.
+package = "dist/T150-R5-Windows"
+mod = "15-unknown-23605"
+plugin = "unknown_23605.nro"
+built = "fix-t6/plugin/unknown_23605.nro"
+arc = "em112_00.arc"
+pel = 'effect\frontier_em112_00\particles'
+reference = "fix-t6/R3-source/release/em112_00.bindings.rs"
+motion = 'enemy\em112\em112_00\mot\fz_pose'
+reader = "shell_markers"
+src = "fix-t6/plugin/src"
+attacks = "release/attack-audit.csv"
+actions = "release/action-audit.json"
+bindings = "fix-t6/release/em112_00.bindings.rs"
+pending = ["程序调用与动作事件尚未全量独立核对。轨迹、色彩、深度、实际生成次数及回收须成品回放或手测"]
+layers = { "132_0"=[0,19], "132_1"=[19,1], "132_2"=[20,22], "132_8"=[109,2] }
+
+[[retime]]
+clip = 160
+route = "162_13"
+reason = "R4 保留 20 拍，将末 5 拍移回 426 采样的有效窗口。实际节奏仍待手测"
+before = [280,290,300,310,320,330,340,350,360,370,380,390,400,410,420,430,440,450,460,470]
+after = [280,288,295,303,311,318,326,333,341,349,356,364,372,379,387,394,402,410,417,425]
+
+[[event]]
+parent = "132_0"
+source = "Vita 81E722CC → 81E81B2E state 3 → 81E7D248 case 8 → 81F497FC(132,0)。819BC87C subtype=0；819BB344 subtype=1 跳过"
+constructor = "special:81e722cc"
+row = 8
+skip_subtype = 1
+conditional = "projectile_52"
+life = 60
+tracks = [
+ {route="132_1",delay=8,interval=8,life=60,offset=[0,0,0]},
+ {route="132_1",delay=8,interval=8,life=60,offset=[0,0,0]},
+ {route="132_1",delay=8,interval=8,life=60,offset=[0,0,0]},
+ {route="132_1",delay=8,interval=8,life=60,offset=[0,0,0]}
+]
+
+[[event]]
+parent = "132_2"
+source = "Vita 81E722CC class 66 row 8 飞行，audit_attacks.py SHELL_EIGHT 及动作 52、100。粒子时序为既有转换基准"
+constructor = "special:81e722cc"
+row = 8
+conditional = "projectile_52"
+life = 28
+tracks = [{route="132_8",delay=0,interval=2,life=14,offset=[0,0,0]}]
+
+[calls]
+"fix-t6/plugin/src/visual.rs" = ["let rows = port::motion_effects(clip);","crate::particle::burst(row.route, anchor)"]
+"fix-t6/plugin/src/lib.rs" = [
+ 'visual::update_effects(ctx, clip, sample)', 'on_action_tick: Some(tick)', 'register_port(&DEFINITION)', 'projectile::update(ctx, current_clip, sample, frames)',
+ 'particle::advance(frames, hp > 0 && ctx.in_active_area())', 'projectile::clear(ctx)',
+ '#[path = "../../release/em112_00.bindings.rs"] mod port;', '#[path = "../../release/projectile_callbacks.rs"] mod projectile_callbacks;'
+]
+"fix-t6/release/projectile_callbacks.rs" = ['effect: crate::port::FX_132_2', '139 => const { &[ shell_eight(108, 0x4000, 0)']
+"fix-t6/plugin/src/projectile.rs" = [
+ 'effect: port::FX_132_2', 'projectile_callbacks::shells(clip, phase, group, slot)',
+ 'for shell in due(ctx, events(ctx, clip), sample, |shell| shell.frame)',
+ 'if let Some(projectile) = Projectile::launch(ctx, clip, shell, elapsed, speed) { active.push(projectile);',
+ 'active.retain_mut(|shot| shot.update(ctx, clip, sample, frames))',
+ 'fireball: shell.row == port::ATTACK_SHELL_8.0 && shell.effect == port::FX_132_2',
+ 'shot.landing_burst = shot.fireball && clip != 139; Some(shot)',
+ 'floor.is_finite() && y <= floor + 120. && floor <= self.origin[1] + 120. { ctx.cancel_world_attack(self.contact); let point = [x, floor, z]; if self.landing_burst { unsafe { crate::particle::burst(port::FX_132_0, Anchor::World(point, 0)) }; } crate::ground_fire::ignite(ctx, point, self.angles[1]); return false;',
+ 'Effect::new(shell.effect, Anchor::RotatedWorld(position, shot.angles))', 'effect.follow(position, self.angles, frames)'
+]
+"fix-t6/plugin/src/particle.rs" = [
+ 'let tracks = port::child_tracks(route)', 'clock.advance(dt, tracks, cutoff', 'burst(child.route, at)',
+ 'if let Some(effect) = Effect::new(route, anchor)', 'pulse(&mut effect.clock, route, 0., anchor)',
+ 'pulse(&mut e.clock, e.route, frames.min(*t), *anchor)', 'pulse(&mut self.clock, self.route, dt',
+ 'if !active { stop_all(); return; }', 'particle::stop_unit(unit)'
+]
+
+[[sections]]
+current = "fix-t6/release/projectile_callbacks.rs"
+reference = "fix-t6/R3-source/release/projectile_callbacks.rs"
+start = "constfnshell_eight("
+stop = "pubstructSkyShell"
+
+[[sections]]
+current = "fix-t6/plugin/src/projectile.rs"
+reference = "fix-t6/R3-source/src/projectile.rs"
+start = "constfnshell_eight("
+stop = "pubfnfirst_event("
+
+[counts."fix-t6/plugin/src/projectile.rs"]
+"burst(port::FX_132_0," = 1
+"ground_fire::ignite(" = 1
+
+[scene_samples]
+# Controller boundaries in branches.rs and lib.rs. Rock offsets run on a separate clock.
+"190" = [330]
+"191" = [40]
+"192" = [230]
+"193" = [60]
+"195" = [106,326,340,346,440,552,576,734,858,882]

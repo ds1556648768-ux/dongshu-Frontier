@@ -1,0 +1,56 @@
+{
+  "input": "odibatorasu/variants/overlord",
+  "encounter": "encounter-slay.json",
+  "source": "source-21988.json",
+  "plugin": "odibatorasu_overlord.nro",
+  "receipt": "ODIBA-CODE78",
+  "quest_offset": 12,
+  "icon_file": "odibatorasu/build/em106_00.tex",
+  "template": 11408,
+  "camp": 11102,
+  "supply": 11113,
+  "ranks": [
+    90,
+    106,
+    123
+  ],
+  "star": 14,
+  "group": [
+    0,
+    0,
+    1
+  ],
+  "confirmed_slay_table": null,
+  "labels": {
+    "chS": [
+      "刚炮不沉（霸种）",
+      "在沙漠讨伐一头霸种弩岩龙"
+    ],
+    "chT": [
+      "剛砲不沈（霸種）",
+      "在沙漠討伐一頭霸種弩岩龍"
+    ],
+    "eng": [
+      "Unyielding Cannon",
+      "Slay a Supremacy Odibatorasu"
+    ],
+    "fre": [
+      "Canon implacable",
+      "Terrasser un Odibatorasu suprême"
+    ],
+    "ita": [
+      "Cannone indomabile",
+      "Uccidi un Odibatorasu supremo"
+    ],
+    "ger": [
+      "Unbeugsame Kanone",
+      "Erlege einen überlegenen Odibatorasu"
+    ],
+    "spa": [
+      "Cañón imparable",
+      "Abate a un Odibatorasu supremo"
+    ]
+  },
+  "material_evidence": "source-material-evidence.json",
+  "existing_provider": "odibatorasu-overlord"
+}
