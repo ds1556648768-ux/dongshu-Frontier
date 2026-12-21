@@ -2,7 +2,7 @@
 
 在 Windows 上管理 GU 1.4 PC 重编版及 Switch SD 卡的 Mod。需要 .NET Framework 4.8。游戏端需先装好兼容的 Mod 加载器。
 
-- [下载 GU Mod 管理器 1.2](https://github.com/ds1556648768-ux/dongshu-Frontier/releases/tag/gu-mod-manager-v1.2.0)
+- [下载 GU Mod 管理器 1.2](https://raw.githubusercontent.com/ds1556648768-ux/dongshu-Frontier/main/tools/mod-manager/download/GU-Mod-Manager-v1.2.0.exe)
 - 下载文件名为 `GU-Mod-Manager-v1.2.0.exe`，程序未做数字签名。
 
 ## 使用
