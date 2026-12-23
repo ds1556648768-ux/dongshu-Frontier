@@ -22,7 +22,7 @@ def main():
     if out.exists() or out.is_relative_to(ROOT):
         parser.error("Choose a new directory outside the clone")
     names = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT).decode("utf-8").split("\0")
-    jobs = {out / "LICENSE": ROOT / "LICENSE"}
+    jobs = {out / name: ROOT / name for name in ("LICENSE", "THIRD_PARTY_NOTICES.md")}
     for path in filter(None,names):
         for prefix, target in MAP.items():
             if not path.startswith(prefix + "/"):
