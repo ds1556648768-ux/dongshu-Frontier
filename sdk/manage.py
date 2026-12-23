@@ -153,7 +153,7 @@ def check(mods=None,*,building=False,log=None):
     cfg=json.loads((home/'sdk.json').read_text('utf8'))
     runtime=root/cfg['runtime']
     report=verify(runtime,mods)
-    report['profile']='dongshu-Frontier SDK'
+    report['profile']='MHGU Frontier SDK'
     diff=report['differences']
     for dst,src in cfg['sources'].items():
         require(sha(home/dst)==sha(root/src),'ABI source drift '+src)

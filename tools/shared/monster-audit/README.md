@@ -2,7 +2,7 @@
 
 统一登记用 `DS_PORT.register(&DEFINITION, 原注册函数)`，每份定义独立持有 Registration。按需选 HUNTER、CONTACT、SKILLS，保留原注册后端和销毁回调。已有专属回执不得被统计回调取代。同步维护 dongshu-Frontier-SDK/monsters.json，交付前运行 `python -B -X utf8 GU共享开发包/monster-audit/audit.py --frontier-sdk`。未启用宿主单列。
 
-公共接口统一由 [dongshu-Frontier SDK](../../../sdk/README.md) 管理。沿用团队 mhgu-sdk 和原服务标识，按需查询 FHR、HCM1/HQC1、FSK1、翔虫与疾替。缺失时仅暂停相关功能，禁止重复发布、私挂同一钩子或覆盖团队 SDK。交付运行 `python -B -X utf8 GU共享开发包/monster-audit/audit.py --frontier-sdk`，附加 `--mods-root` 比对现装。静态匹配后仍须分别手测双端。
+公共接口统一由 [MHGU Frontier SDK](../../../sdk/README.md) 管理。沿用团队 mhgu-sdk 和原服务标识，按需查询 FHR、HCM1/HQC1、FSK1、翔虫与疾替。缺失时仅暂停相关功能，禁止重复发布、私挂同一钩子或覆盖团队 SDK。交付运行 `python -B -X utf8 GU共享开发包/monster-audit/audit.py --frontier-sdk`，附加 `--mods-root` 比对现装。静态匹配后仍须分别手测双端。
 
 优先复用 [SDK 1.4.2 九类公共能力](../../../sdk/docs/combat.md)。按需接入异常与挣脱、弹体与区域、原表 AI、特效音效、阶段与断尾、直接命中归属、演出与 BGM、地图返场、多实例与联机。按物种分开记录源表、实际调用、包内回读和双端手测。换主须单列私有状态，禁止宣称全物种已联网。
 
@@ -111,7 +111,7 @@ python -B -X utf8 "$dir\audit.py" @profiles --mods-root $mods --json
 python -B -X utf8 GU共享开发包/monster-audit/audit.py --frontier-sdk --runtime-log Forge.log --require-tick 15-unknown-23605 --json
 ```
 
-## 冻树 Frontier Runtime 1.4.2
+## MHGU Frontier Runtime 1.4.2
 
 怪物开发保留统一注册、按实例调用和离场清理三个位置。进入团队怪物就绪回调后，先调用 `if let Some(reason) = ds_sdk::runtime::startup(bind) { forge::log::prelude::info!("FRT1 {}", reason); return; }`，其中 bind 是当前无参 extern "C" 回调。服务晚到会唤醒已排队入口。线程错误、队列不可用或版本冲突须按日志修复并重启。只有 FRT1 就绪后才注册本版怪物，技能和武器继续按需发现各自接口。
 

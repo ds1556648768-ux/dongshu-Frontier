@@ -1,4 +1,4 @@
-//! dongshu-Frontier SDK for GU 1.4 ARM32. Consumer bindings only.
+//! MHGU Frontier SDK for GU 1.4 ARM32. Consumer bindings only.
 #![allow(dead_code)]
 pub mod runtime;
 pub mod monster;

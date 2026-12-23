@@ -248,7 +248,7 @@ def main():
     parser.add_argument("--export-zip", type=Path, help="compare one exported archive with its candidate")
     parser.add_argument("--services", action="store_true", help="audit the independent FHR/HCM release")
     parser.add_argument("--service-package", type=Path, help="override service release directory")
-    parser.add_argument("--frontier-sdk", action="store_true", help="audit dongshu-Frontier SDK, runtime, skills and weapon interfaces")
+    parser.add_argument("--frontier-sdk", action="store_true", help="audit MHGU Frontier SDK, runtime, skills and weapon interfaces")
     parser.add_argument("--runtime-log",type=Path,help="one Forge session with DS140 callback receipts")
     parser.add_argument("--require-tick",action="append",default=[],help="package ID requiring registration followed by a live tick")
     args = parser.parse_args()

@@ -3,6 +3,7 @@ name="dongshu-frontier-sdk"
 version="1.4.2"
 edition="2024"
 authors=["冻树"]
+license="GPL-3.0-only"
 publish=false
 [dependencies]
 mhgu-sdk={path="../elzelion/dependency-snapshot/crates/mhgu-sdk"}

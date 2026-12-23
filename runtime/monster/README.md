@@ -2,7 +2,7 @@
 
 统一登记用 `DS_PORT.register(&DEFINITION, 原注册函数)`，每份定义独立持有 Registration。按需选 HUNTER、CONTACT、SKILLS，保留原注册后端和销毁回调。已有专属回执不得被统计回调取代。同步维护 dongshu-Frontier-SDK/monsters.json，交付前运行 `python -B -X utf8 GU共享开发包/monster-audit/audit.py --frontier-sdk`。未启用宿主单列。
 
-公共接口统一由 [dongshu-Frontier SDK](../../sdk/README.md) 管理。沿用团队 mhgu-sdk 和原服务标识，按需查询 FHR、HCM1/HQC1、FSK1、翔虫与疾替。缺失时仅暂停相关功能，禁止重复发布、私挂同一钩子或覆盖团队 SDK。交付运行 `python -B -X utf8 GU共享开发包/monster-audit/audit.py --frontier-sdk`，附加 `--mods-root` 比对现装。静态匹配后仍须分别手测双端。
+公共接口统一由 [MHGU Frontier SDK](../../sdk/README.md) 管理。沿用团队 mhgu-sdk 和原服务标识，按需查询 FHR、HCM1/HQC1、FSK1、翔虫与疾替。缺失时仅暂停相关功能，禁止重复发布、私挂同一钩子或覆盖团队 SDK。交付运行 `python -B -X utf8 GU共享开发包/monster-audit/audit.py --frontier-sdk`，附加 `--mods-root` 比对现装。静态匹配后仍须分别手测双端。
 
 一个共享目录，三个 NRO。团队 SDK 单独保留。依赖声明用于管理器核对，不能保证运行顺序。沿用团队 SDK 的游戏线程服务发现与就绪回调。缺服务时关闭相关分支，记录缺项，不抢原生钩子。
 
@@ -46,7 +46,7 @@ python -B -X utf8 GU共享开发包/monster-audit/audit.py --services --mods-roo
 
 ## 共享战斗服务 FRT1
 
-冻树 Frontier Runtime 1.4.2 在原共享目录提供 frontier_combat_runtime.nro。九份配套候选均声明该依赖。升级时整套替换共享目录，运行包和管理器包二选一，保留团队 SDK 与独立的技能、武器插件。不要热替换。旧插件要使用新增服务需重编。
+MHGU Frontier Runtime 1.4.2 在原共享目录提供 frontier_combat_runtime.nro。九份配套候选均声明该依赖。升级时整套替换共享目录，运行包和管理器包二选一，保留团队 SDK 与独立的技能、武器插件。不要热替换。旧插件要使用新增服务需重编。
 
 FRT1 负责弹体推进、区域计时、特效释放、受击回执与结晶流程、演出和 BGM 选曲、联机序号与收发检查。实际猎人状态由 FHR 提供，接触和任务代次由 HCM1/HQC1 提供。怪物保留原表、行为选择、弹体和区域实例、专属资源及同步载荷。离场按实例注销回执、取消攻击、释放特效与序号，换区按原机制处理。不得缓存猎人和怪物引用。跨插件用当前回调的演员地址与命中序号，地址不能跨帧代替实例代次。静态依赖核对不证明招式、联机或换主已实测。
 
