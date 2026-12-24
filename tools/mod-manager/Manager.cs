@@ -11,7 +11,7 @@ using System.Reflection;
 using System.Diagnostics;
 using P=System.IO.Path;
 [assembly: AssemblyTitle("GU Mod 管理器")]
-[assembly: AssemblyVersion("2.1.0.0")]
+[assembly: AssemblyVersion("2.1.1.0")]
 partial class Manager:Form {
  const string title="0100770008DD8000",nx=@"romfs\nativeNX\plugins",pc="重编版",sd="Switch",zip="交付包";
  static readonly string home=AppDomain.CurrentDomain.BaseDirectory, settings=P.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"GUModManager");
@@ -233,7 +233,7 @@ partial class Manager:Form {
   b.FlatAppearance.BorderColor=primary?teal:Color.LightSteelBlue;b.Click+=(sender,args)=>Run(a);parent.Controls.Add(b);return b;
  }
  Manager(){
-  Text="GU Mod 管理器 2.1   /   Switch + Recomp";StartPosition=FormStartPosition.CenterScreen;Font=new Font("Microsoft YaHei UI",10);
+  Text="GU Mod 管理器 2.1.1   /   Switch + Recomp";StartPosition=FormStartPosition.CenterScreen;Font=new Font("Microsoft YaHei UI",10);
   BackColor=Color.FromArgb(243,246,249);ForeColor=navy;ClientSize=new Size(1280,740);MinimumSize=new Size(1080,590);
   var layout=new TableLayoutPanel{Dock=DockStyle.Fill,ColumnCount=1,RowCount=7};Controls.Add(layout);
   foreach(int n in new[]{62,48,32,0,36,129,55})layout.RowStyles.Add(new RowStyle(n==0?SizeType.Percent:SizeType.Absolute,n==0?100:n));

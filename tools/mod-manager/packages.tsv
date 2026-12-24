@@ -2424,7 +2424,7 @@ mhxr-hagyoku-lance	romfs/nativeNX/plugins/hagyoku_lance.nro	8d8675c88fafc0fb17cf
 Malzeno-Forge	romfs/nativeNX/plugins/malzeno_species.nro	d58f58837c5e30b63d213be9995a6816590356eabbd271e7a4f23cc8ec367fe6	0-mhgu-sdk	
 8-mh4u-de-sdk	romfs/nativeNX/plugins/mh4u_de.nro	2c7cc3bf0a3137cd2c6a281470c5a7b8f0b6cd7c0afd8d139a20898130c6236f	0-mhgu-sdk	
 7-mh4u-maps	romfs/nativeNX/plugins/mh4u_maps.nro	9788ea837900744ecacb4051d7b92d3ee778b7eea00bc92f6a1b64d402a95820	0-mhgu-sdk	
-0-mhgu-sdk	romfs/nativeNX/plugins/mhgu-sdk.nro	8ac20b216386041afc2c876fd3b28f4f9b53d512d428a3a10b029b914a8b5f14		
+0-mhgu-sdk	romfs/nativeNX/plugins/mhgu-sdk.nro	8ac20b216386041afc2c876fd3b28f4f9b53d512d428a3a10b029b914a8b5f14,4ea03ee4ee8b74af4f139473644fd291a8a889801429a0caea6dc380d9b732cd		
 5-mhgu-utilities	romfs/nativeNX/plugins/mhgu-utilities.nro	ac2f4021aa6e57e3778bb21bf32901880738cb275f21b5cc9f9f16279a9c8314	0-mhgu-sdk	
 16-mi-ru	romfs/nativeNX/plugins/mi_ru.nro	da0114df59d060d57973fb86dd935b23205c4f6f405c7b07468fd843a168d171	0-mhgu-sdk	
 odibatorasu-overlord	romfs/nativeNX/plugins/odibatorasu_overlord.nro	d378b5c43c6837748d67afaa26783191a9e1ff95f74056f5ff9cd5108a674e59	0-mhgu-sdk	
@@ -3007,3 +3007,4 @@ odibatorasu-overlord	romfs/nativeNX/table/quest/odibatorasu-overlord.json	07e68c
 8-mh4u-de-sdk	romfs/nativeNX/table/quest/white_monoblos.json	e07edcc7c4d21ce58c802507d590f176ab1db36ed7153e396b9dfdb80b6beb25	0-mhgu-sdk	
 2-frontier-skills	romfs/nativeNX/table/skillData.skd	01b9f2fd824c62da93b79bcd64220933921a111dd1cd2f8c9d82115e231607c1	0-mhgu-sdk	
 2-frontier-skills	romfs/nativeNX/table/skillTypeData.skt	19c8e9edfed32e6cf0204aeb5602c29995f544fa65b05a4be548ac28af6bbaed	0-mhgu-sdk	
+9-gu-quest-manager	romfs/nativeNX/plugins/gu_quest_manager.nro	28ed10b388e5cea6b398e197f9ec2edd9f4313d65864d3857cc86f12739bb6a0,bbb7bc4c2c41a4b3867c10cc81247e9b3b2fc4e6380de545d16d7dd63e35c132	0-mhgu-sdk	

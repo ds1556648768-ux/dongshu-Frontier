@@ -1,9 +1,9 @@
-# GU 扩展任务分类 0.2.0 / Mod 管理器 2.1
+# GU 扩展任务分类 0.2.0 / Mod 管理器 2.1.1
 
-[下载 PC](../runtime/quest-manager/download/GU-Quest-Manager-v0.2.0-PC.zip) · [下载 Switch](../runtime/quest-manager/download/GU-Quest-Manager-v0.2.0-Switch.zip)
+[下载 PC / Switch 通用包](../runtime/quest-manager/download/GU-Quest-Manager-v0.2.0-Universal.zip)（推荐） · [旧版 PC 路径包](../runtime/quest-manager/download/GU-Quest-Manager-v0.2.0-PC.zip) · [旧版 Switch 路径包](../runtime/quest-manager/download/GU-Quest-Manager-v0.2.0-Switch.zip)
 
 适用 GU 1.4、Forge 1.5 与提供 QuestManager read_romfs 的团队 SDK。游戏端首次安装
-PC/Switch 对应 NRO，之后分类变化只更新 JSON，**无需重新编译插件或改任务号**。
+同一个 ARM32 NRO，之后分类变化只更新 JSON，**无需重新编译插件或改任务号**。
 
 ## 作者直接声明（推荐，无需玩家使用管理器）
 
@@ -73,7 +73,7 @@ default 适用于该 MOD 扫描到的任务；quests 明确 ID 优先 default。
 - 替换 NRO 前退出游戏。原 0.1.0 可保留备份，不能同时加载两份。
 - 管理器生成独立资源包 zz-gu-quest-categories（Switch 扁平目录），写入前确认并备份历史。
   可用「回退上次」恢复本端分类文件。选择保存在管理器本地设置中。
-- 双端 ZIP 只含同一个 NRO；管理器另有 Windows EXE。工程未启动游戏或 UI，
+- 通用 ZIP 使用其他 MOD 的 `9-gu-quest-manager/romfs/nativeNX/plugins/` 目录布局。拖入管理器选目标端即可；手动 PC 将目录放入 `mods`，Switch 把其中 `romfs` 合并入对应 Title ID。旧双端包只用于兼容以前链接，NRO 完全相同，不要叠装。管理器另有 Windows EXE。工程未启动游戏或 UI，
   原生显示、文件读取和用户交互须手测。
 
 ## 构建

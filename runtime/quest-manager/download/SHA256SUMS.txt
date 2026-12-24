@@ -1,2 +1,3 @@
+3d91ed5ddd9b2a8ffd97c616c001433f1c4801eb3b65a71c4c50c33b25cbf608  GU-Quest-Manager-v0.2.0-Universal.zip
 695bde4610986bf69f94d24297e5752f826f86bdb78bdf47744a7cb40d6df713  GU-Quest-Manager-v0.2.0-PC.zip
 6ea8281e411a8aacc07b8d6f065485bb0ceb16df0275779241b16293b3c39ab2  GU-Quest-Manager-v0.2.0-Switch.zip

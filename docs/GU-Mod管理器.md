@@ -1,9 +1,9 @@
-# GU Mod 管理器 2.1
+# GU Mod 管理器 2.1.1
 
 在 Windows 上管理 GU 1.4 PC 重编版及 Switch SD 卡的 Mod。需要 .NET Framework 4.8。游戏端需先装好兼容的 Mod 加载器。
 
-- [下载 GU Mod 管理器 2.1](https://raw.githubusercontent.com/ds1556648768-ux/MHGU-Frontier-Porting-Kit/main/tools/mod-manager/download/GU-Mod-Manager-v2.1.0.exe)
-- 下载文件名为 `GU-Mod-Manager-v2.1.0.exe`，程序未做数字签名。
+- [下载 GU Mod 管理器 2.1.1](https://raw.githubusercontent.com/ds1556648768-ux/MHGU-Frontier-Porting-Kit/main/tools/mod-manager/download/GU-Mod-Manager-v2.1.1.exe)
+- 下载文件名为 `GU-Mod-Manager-v2.1.1.exe`，程序未做数字签名。
 
 新增「任务分类」：自动扫描任务实际登记和资源，批量设置来源、保存玩家选择，并同步本端/双端分类。
 详细作者文件格式及游戏侧插件见 [扩展任务分类开发者适配](GU-扩展任务分类开发者适配.md)。

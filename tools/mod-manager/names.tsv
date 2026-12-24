@@ -50,3 +50,4 @@ ls_replay_diagnostic	太刀回放诊断	记录重编端太刀动作与回放诊�
 mhgu_quest_box_camp	营地道具箱	在任务营地提供道具箱功能。
 gu_mezeporta	梅杰波尔多	追加边境城镇、工坊和小屋场景。
 zz_quest_trace	任务加载诊断	记录任务加载过程，供定位进任务时的闪退。
+gu_quest_manager	扩展任务菜单	按真实任务声明和玩家分类组织 G 级扩展任务。
