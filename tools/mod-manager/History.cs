@@ -121,12 +121,13 @@ partial class Manager {
   Need(mode!=0||System.Diagnostics.Process.GetProcessesByName("mhgurecomp").Length==0,"请先退出重编版。");
   Need(!Records(Vault(mode)).Any(Pending),"存在未完成的文件操作，请先点回退。");
  }
- void Commit(string titleText,List<Change> plan,List<Revision> state){
+ void Commit(string titleText,List<Change> plan,List<Revision> state,Space ids){
   CheckBusy();Need(plan.Count>0,"文件内容相同，无需安装。");
   Need(plan.Select(x=>Target(x.id,x.rel)).Distinct(CI).Count()==plan.Count,"多个包写入相同路径，未安装。");
   string dir=P.Combine(Vault(mode),DateTime.UtcNow.Ticks.ToString("D19")+"-"+Guid.NewGuid().ToString("N").Substring(0,8));
   Directory.CreateDirectory(dir);
   for(int i=0;i<state.Count;i++)Log(P.Combine(dir,i+".state"),state[i].Lines());
+  Log(P.Combine(dir,"ids.tsv"),ids.additions);
   Log(P.Combine(dir,"label.txt"),new[]{titleText});
   for(int i=0;i<plan.Count;i++){
    var x=plan[i];var target=Target(x.id,x.rel);
@@ -156,6 +157,7 @@ partial class Manager {
   bool partial=Pending(dir);
   var changes=File.ReadAllLines(P.Combine(dir,"changes.tsv")).Select(Change.Parse).ToList();
   if(!partial){
+   CheckRestoreNumbers(dir,changes);
    foreach(var id in changes.Select(x=>x.id).Distinct(CI)){
     Need(!IsParked(id),"请先启用 "+id+" 再回退。");
     GuardRemoval(id,changes.Select(x=>x.id).ToArray());

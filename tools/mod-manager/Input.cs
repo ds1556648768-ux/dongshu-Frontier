@@ -54,12 +54,19 @@ partial class Manager {
   public List<SourceFile> files=new List<SourceFile>();
   long bytes;
   public string[] requires=new string[0];public string version="";bool hasInfo;
+  public Dictionary<string,AuthorCategories> categoryMetadata=new Dictionary<string,AuthorCategories>(CI);
   public Incoming(){Directory.CreateDirectory(folder);}
   public void Dispose(){foreach(string f in Directory.GetFiles(folder))File.Delete(f);Directory.Delete(folder);}
   void Part(string raw,long size,Action<Stream> write){
    while(raw.StartsWith("./")||raw.StartsWith(".\\"))raw=raw.Substring(2);
    string n=Relative(raw),prefix="",rel=null;
    if(Regex.IsMatch(n,@"(^|\\)(__MACOSX|\.git|target|baseline|reference|backups?|rollback|src)(\\|$)",RegexOptions.IgnoreCase))return;
+   if(Eq(P.GetFileName(n),"quest-category.json")){
+    Need(size>=0&&size<=65536,"作者类别文件过大");
+    string key=P.GetDirectoryName(n)??"";Need(!categoryMetadata.ContainsKey(key),"同目录重复作者类别文件");
+    using(var mem=new MemoryStream()){write(mem);Need(mem.Length==size,"作者类别文件长度不符");categoryMetadata.Add(key,AuthorCategories.Parse(System.Text.Encoding.UTF8.GetString(mem.ToArray())));}
+    return;
+   }
    if(Eq(P.GetFileName(n),"gu-mod.json")){
     Need(!hasInfo&&size<=65536,"多个或过大的 gu-mod.json");hasInfo=true;
     using(var mem=new MemoryStream()){
@@ -79,7 +86,7 @@ partial class Manager {
     Need(n.Split('\\').Length<=2,"独立 NRO 来源不明确，请单独拖入 "+n);
     prefix=P.GetDirectoryName(n)??"";rel=P.Combine(nx,P.GetFileName(n));
    }else return;
-   Payload(rel);
+   Payload(rel);Need(!Eq(rel,CategoryRel)&&!rel.StartsWith(GeneratedCategoryDir+"\\",StringComparison.OrdinalIgnoreCase),"扩展任务分类由玩家管理器生成，不能随普通 MOD 覆盖。");
    Need(size>=(Eq(P.GetExtension(rel),".nro")?128:0)&&size<=2147483648L&&(bytes+=size)<=8589934592L&&files.Count<50000,"文件过大或长度不合法 "+n);
    string path=P.Combine(folder,files.Count.ToString());
    using(var t=new FileStream(path,FileMode.CreateNew,FileAccess.Write)){write(t);Need(t.Length==size,"文件长度不符 "+n);}

@@ -11,7 +11,7 @@ try {
         '/out:GU Mod管理器.exe'
         '/r:System.IO.Compression.dll', '/r:System.IO.Compression.FileSystem.dll', '/r:System.Web.Extensions.dll'
         '/resource:catalog.tsv,catalog', '/resource:names.tsv,names', '/resource:packages.tsv,packages'
-        'Manager.cs', 'Switch.cs', 'History.cs', 'Install.cs', 'Input.cs', 'Ids.cs'
+        'Manager.cs', 'Switch.cs', 'History.cs', 'Install.cs', 'Input.cs', 'Ids.cs', 'QuestCategories.cs'
     )
     & $compiler @compilerArguments
     if ($LASTEXITCODE -ne 0) {

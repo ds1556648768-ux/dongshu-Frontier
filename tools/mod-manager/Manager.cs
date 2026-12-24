@@ -11,7 +11,7 @@ using System.Reflection;
 using System.Diagnostics;
 using P=System.IO.Path;
 [assembly: AssemblyTitle("GU Mod 管理器")]
-[assembly: AssemblyVersion("1.2.0.0")]
+[assembly: AssemblyVersion("2.1.0.0")]
 partial class Manager:Form {
  const string title="0100770008DD8000",nx=@"romfs\nativeNX\plugins",pc="重编版",sd="Switch",zip="交付包";
  static readonly string home=AppDomain.CurrentDomain.BaseDirectory, settings=P.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"GUModManager");
@@ -52,7 +52,7 @@ partial class Manager:Form {
   if(File.Exists(path))File.Replace(t,path,null);else File.Move(t,path);
  }
  void LoadSettings(){
-  LoadPackages();
+  LoadPackages();LoadCategories();
   ReadMap(new StreamReader(Assembly.GetExecutingAssembly().GetManifestResourceStream("catalog")),catalog);
   if(File.Exists(meta))ReadMap(File.OpenText(meta),notes);
   if(File.Exists(config)){var a=File.ReadAllLines(config);if(a.Length==3)roots=a;}
@@ -124,7 +124,7 @@ partial class Manager:Form {
    else if(others.Length>0)e.other=others.All(x=>x.hash==e.hash)?"相同":"不同";
    else e.other=errors[e.kind==pc?1:0]!=""||!Directory.Exists(roots[e.kind==pc?1:0])?"未读取":"未启用";
   }
-  UseWaitCursor=false;Render();
+  UseWaitCursor=false;Render();QueueCategoryPrompt();
   foreach(DataGridViewRow row in grid.Rows)if(((Entry)row.Tag).file==prior){grid.CurrentCell=row.Cells[0];break;}
  }
 
@@ -187,6 +187,7 @@ partial class Manager:Form {
  void Toggle(){
   CheckBusy();if(mode==1){PackageAction(false);return;}
   var e=selected;if(e==null)return;ValidateRoot();
+  if(e.off)CheckActivation();
   CheckPC(e);var members=all.Where(x=>x.unit==e.unit).ToList();
   if(e.off&&members.Any(m=>all.Any(x=>x.kind==e.kind&&!x.off&&Eq(x.file,m.file))))throw new Exception("已存在同名启用项，请先处理冲突。");
   var dest=P.Combine(e.off?roots[0]:Park(roots[0],0),P.GetFileName(e.unit));
@@ -232,7 +233,7 @@ partial class Manager:Form {
   b.FlatAppearance.BorderColor=primary?teal:Color.LightSteelBlue;b.Click+=(sender,args)=>Run(a);parent.Controls.Add(b);return b;
  }
  Manager(){
-  Text="GU Mod 管理器 1.2   /   Switch + Recomp";StartPosition=FormStartPosition.CenterScreen;Font=new Font("Microsoft YaHei UI",10);
+  Text="GU Mod 管理器 2.1   /   Switch + Recomp";StartPosition=FormStartPosition.CenterScreen;Font=new Font("Microsoft YaHei UI",10);
   BackColor=Color.FromArgb(243,246,249);ForeColor=navy;ClientSize=new Size(1280,740);MinimumSize=new Size(1080,590);
   var layout=new TableLayoutPanel{Dock=DockStyle.Fill,ColumnCount=1,RowCount=7};Controls.Add(layout);
   foreach(int n in new[]{62,48,32,0,36,129,55})layout.RowStyles.Add(new RowStyle(n==0?SizeType.Percent:SizeType.Absolute,n==0?100:n));
@@ -241,8 +242,8 @@ partial class Manager:Form {
   var bar=new FlowLayoutPanel{Dock=DockStyle.Fill,Padding=new Padding(10,0,0,0),WrapContents=false};layout.Controls.Add(bar,0,1);
   view.Items.AddRange(new[]{"重编版 · Recomp","Switch · SD 卡","Switch · 交付 ZIP"});filter.Items.AddRange(new[]{"全部状态","已启用","已停用","差异与冲突"});
   foreach(var box in new[]{view,filter}){box.DropDownStyle=ComboBoxStyle.DropDownList;box.Width=box==view?180:130;box.Margin=new Padding(4,8,4,0);bar.Controls.Add(box);}
-  bar.Controls.Add(new Label{Text="搜索",AutoSize=true,Margin=new Padding(14,11,2,0)});search.Width=220;search.Margin=new Padding(3,8,10,0);bar.Controls.Add(search);
-  Btn(bar,"选择目录",104,Choose);Btn(bar,"刷新",80,RefreshAll);
+  bar.Controls.Add(new Label{Text="搜索",AutoSize=true,Margin=new Padding(14,11,2,0)});search.Width=155;search.Margin=new Padding(3,8,10,0);bar.Controls.Add(search);
+  Btn(bar,"选择目录",104,Choose);Btn(bar,"刷新",80,RefreshAll);Btn(bar,"ID 检查",92,AuditIds);Btn(bar,"任务分类",96,()=>ShowCategories(false));
   Btn(bar,"打开目录",100,()=>{if(Directory.Exists(roots[mode]))Process.Start("explorer.exe","\""+roots[mode]+"\"");});
   location.Dock=status.Dock=DockStyle.Fill;location.Margin=status.Margin=new Padding(18,1,10,1);location.AutoEllipsis=true;status.TextAlign=ContentAlignment.MiddleLeft;
   layout.Controls.Add(location,0,2);layout.Controls.Add(status,0,4);
@@ -263,7 +264,7 @@ partial class Manager:Form {
   Btn(foot,"定位文件",110,()=>{if(selected!=null)Process.Start("explorer.exe","/select,\""+(mode==2?selected.unit:selected.path)+"\"");});
   Btn(foot,"复制详情",110,()=>{if(selected!=null)Clipboard.SetText(selected.file+"  "+selected.version+Environment.NewLine+details.Text);});
   filter.SelectedIndex=0;grid.SelectionChanged+=(s,e)=>Selection();filter.SelectedIndexChanged+=(s,e)=>Render();search.TextChanged+=(s,e)=>Render();
-  view.SelectedIndexChanged+=(s,e)=>{filter.SelectedIndex=0;filter.Enabled=mode!=2;Render();};
+  view.SelectedIndexChanged+=(s,e)=>{filter.SelectedIndex=0;filter.Enabled=mode!=2;Render();if(Visible)QueueCategoryPrompt();};
   AllowDrop=true;
   DragEnter+=(s,e)=>e.Effect=mode<2&&e.Data.GetDataPresent(DataFormats.FileDrop)?DragDropEffects.Copy:DragDropEffects.None;
   DragDrop+=DropMod;

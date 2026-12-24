@@ -127,6 +127,7 @@ partial class Manager{
   if(!preview)CheckBusy();ValidateRoot();var g=e.bundle;
   if(g==null)throw new IOException("未登记文件归属，暂不允许整包移动。");
   bool enable=e.off&&!finish;
+  if(enable&&!preview)CheckActivation();
   string deps=String.Join("、",Requirements(g).Select(LabelFor));
   string summary=LabelFor(g)+"\n整包 "+g.files.Count+" 个文件，含 "+g.files.Count(x=>x.Plugin)+" 个插件。前置 "+(deps==""?"无登记项":deps);
   if(!enable){

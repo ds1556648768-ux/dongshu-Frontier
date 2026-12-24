@@ -137,16 +137,17 @@ partial class Manager {
  }
  void Install(string path){
   Need(mode>=0&&mode<2,"请先选择安装端。");
-  string priorRoot=roots[mode];RefreshAll();Need(Eq(priorRoot,roots[mode]),"目标盘发生变化，重新选择后再安装。");
+  categoryBusy=true;try{string priorRoot=roots[mode];RefreshAll();Need(Eq(priorRoot,roots[mode]),"目标盘发生变化，重新选择后再安装。");
   CheckBusy();UseWaitCursor=true;
   if(mode==0){owners.Clear();names.Clear();bundles.Clear();LoadPackages();}
-  try{using(var input=new Incoming()){
+  using(var input=new Incoming()){
    input.Read(path);
    var groups=SplitInput(input);
+   var categoryAuthors=IncomingAuthors(input,groups);
    if(mode==0&&groups.ContainsKey("9-dongshu-sunbreak-hh")&&!groups.ContainsKey("9-dongshu-sunbreak-ls"))
     Need(Current().Any(x=>!x.off&&Eq(x.file,"gu_scroll_manager.nro")),"此狩猎笛包需要双书菜单，请拖入联合包。");
    var plan=new List<Change>();var states=new List<Revision>();var replaced=new HashSet<string>(CI);
-   CheckIds(input.files);
+   var ids=PrepareIds(groups);
    foreach(var item in groups){
     string id=item.Key;var data=item.Value;
     Need(!IsParked(id),"请先启用已停用的包 "+id);
@@ -238,12 +239,17 @@ partial class Manager {
     if(mode==1)unique.Add(batch.First());else unique.AddRange(batch);
    }
    plan=unique;
-   if(plan.Count==0){MessageBox.Show(this,"文件内容完全一致，无需更新。");return;}
+   if(plan.Count==0){SaveIncomingAuthors(categoryAuthors);MessageBox.Show(this,"文件内容完全一致，无需更新。");return;}
    var target=mode==0?pc:sd;
    string label=target+"  "+input.origin+"  →  "+String.Join("、",states.Select(x=>x.id));
    if(replaced.Count>0&&!Confirm("更新现有 Mod 并保留旧版\n"+label+"\n替换 "+plan.Count(x=>x.before!="")+" 个文件，补充 "+plan.Count(x=>x.before=="")+" 个文件。未列出的资源保留。"))return;
-   Commit(label,plan,states);MessageBox.Show(this,"已安装并回读 "+plan.Count+" 个文件。\n"+label,"安装完成");
-  }}finally{RefreshAll();}
+   if(ids.changes.Count>0){
+    string summary=String.Join("\n",ids.changes);
+    if(!Confirm("安装副本将使用以下本地编号，保留已有存档编号。\n"+summary))return;
+    label+="\n"+summary;
+   }
+   Commit(label,plan,states,ids);SaveIncomingAuthors(categoryAuthors);MessageBox.Show(this,"已安装并回读 "+plan.Count+" 个文件。\n"+label,"安装完成");
+  }}finally{categoryBusy=false;RefreshAll();}
  }
  void RemoveSelected(){
   var e=selected;if(e==null)return;CheckBusy();string id=e.group;
@@ -268,7 +274,7 @@ partial class Manager {
    }
   }
   if(!Confirm("卸载整包 "+id+"\n将 "+plan.Count+" 个文件移入本端历史备份，保留其他包仍在使用的共用资源。"))return;
-  try{UseWaitCursor=true;Commit("卸载 "+id,plan,new List<Revision>{new Revision{id=id,source="卸载",tag="",deps=new string[0]}});}finally{RefreshAll();}
+  try{UseWaitCursor=true;Commit("卸载 "+id,plan,new List<Revision>{new Revision{id=id,source="卸载",tag="",deps=new string[0]}},ScanIds());}finally{RefreshAll();}
  }
 }
 

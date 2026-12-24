@@ -42,4 +42,4 @@ for p in (root/'MHGU-1.4-Test/Windows-MHGURecomp/mods').glob('*/romfs/nativeNX/p
 from packages import compile_packages
 compile_packages(root,here,manifest)
 print('catalog',len(catalog))
-subprocess.run([os.environ['WINDIR']+r'\Microsoft.NET\Framework64\v4.0.30319\csc.exe','/nologo','/target:winexe','/optimize+','/codepage:65001','/out:GU Mod管理器.exe','/resource:catalog.tsv,catalog','/r:System.IO.Compression.dll','/r:System.IO.Compression.FileSystem.dll','/resource:names.tsv,names','/resource:packages.tsv,packages','/r:System.Web.Extensions.dll','Manager.cs','Switch.cs','History.cs','Install.cs','Input.cs','Ids.cs'],cwd=here,check=True)
+subprocess.run([os.environ['WINDIR']+r'\Microsoft.NET\Framework64\v4.0.30319\csc.exe','/nologo','/target:winexe','/optimize+','/codepage:65001','/out:GU Mod管理器.exe','/resource:catalog.tsv,catalog','/r:System.IO.Compression.dll','/r:System.IO.Compression.FileSystem.dll','/resource:names.tsv,names','/resource:packages.tsv,packages','/r:System.Web.Extensions.dll','Manager.cs','Switch.cs','History.cs','Install.cs','Input.cs','Ids.cs','QuestCategories.cs'],cwd=here,check=True)
