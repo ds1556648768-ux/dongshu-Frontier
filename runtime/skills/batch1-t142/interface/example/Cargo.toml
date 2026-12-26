@@ -1,0 +1,13 @@
+[package]
+name = "frontier-skills-consumer-example"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+path = "../consumer.rs"
+crate-type = ["rlib"]
+doctest = false
+
+[dependencies]
+mhgu-sdk = { path = "../../../../mhgu-mods/crates/mhgu-sdk" }

@@ -1,0 +1,19 @@
+[package]
+name = "frontier-skills"
+version = "0.3.5"
+edition = "2024"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+doctest = false
+
+[dependencies]
+libm = "=0.2.16"
+mhgu-sdk = { path = "../../mhgu-mods/crates/mhgu-sdk" }
+mhgu-forge = { version = "=1.5.0", features = ["imgui"] }
+
+[profile.release]
+opt-level = "s"
+lto = "thin"
+codegen-units = 1
