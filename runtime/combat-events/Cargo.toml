@@ -1,0 +1,19 @@
+[package]
+name = "frontier-combat-events"
+version = "0.1.1"
+edition = "2024"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+doctest = false
+
+[dependencies]
+
+mhgu-sdk = { path = "../mhgu-mods/crates/mhgu-sdk" }
+mhgu-forge = { version = "=1.5.0", features = ["imgui"] }
+
+[profile.release]
+opt-level = "s"
+lto = "thin"
+codegen-units = 1

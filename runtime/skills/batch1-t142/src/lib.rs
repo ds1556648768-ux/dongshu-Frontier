@@ -33,6 +33,7 @@ mod points;
 mod native;
 mod aura;
 mod contact;
+mod combat_events;
 mod thunder;
 mod zone_audit;
 use points::Points;

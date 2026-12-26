@@ -10,6 +10,7 @@ MAP = {
     "runtime/monster": "GU/frontier-monster-runtime",
     "runtime/hunter": "GU/frontier-hunter-runtime",
     "runtime/skills": "GU/frontier-skills",
+    "runtime/combat-events": "GU/frontier-combat-events",
     "tools/shared": "GU/GU共享开发包",
     "tools/workshop": "GU/equipment_workshop",
     "docs": "GU/GU共享开发包",

@@ -9,12 +9,14 @@
 ```powershell
 $env:TMP = 'E:/GU-Dot-build-cache'
 $env:TEMP = $env:TMP
-$env:CARGO_TARGET_DIR = 'E:/GU-Dot-build-cache/frontier-skills-target'
 . ../../toolchain/Use-GU.ps1
+$env:CARGO_TARGET_DIR = 'E:/GU-Dot-build-cache/frontier-skills-target'
 cargo -Zjson-target-spec build --release --offline --locked
 python -B -X utf8 build_tables_a.py --review-fixes
 ```
 
 用本地 `gu-pack` 将 `$env:CARGO_TARGET_DIR/armv7a-none-eabi/release/libfrontier_skills.so` 封装为 `dist/b-public-api-v1-review-fixes/romfs/nativeNX/plugins/frontier_skills.nro`。运行依赖已有匹配版缠雷特效 `arc/frontier/thunder.arc`。它由本地边境素材转换，资源本身和 GU 基础表由开发者另行准备。接口标识为 `dongshu::FrontierSkillsV1`。
 
-当前制品对应 NRO SHA-256 `03d78957d771374cb8192f11a4297ccadb586ecd867008148cf39124c4553b02`，适用范围与已知限制见随包使用说明。游戏素材及第三方内容的许可与权利归属见[仓库声明](../../THIRD_PARTY_NOTICES.md)。
+当前制品对应 NRO SHA-256 `ba9a8d960a27a9b1777153b0a2204f786a8ef8962d342e51c3db2033e3df409c`，适用范围与已知限制见随包使用说明。游戏素材及第三方内容的许可与权利归属见[仓库声明](../../THIRD_PARTY_NOTICES.md)。
+
+V1.0 RC.2 提供可选的 [CBE1 战斗事件联动](../combat-events/README.md)。已有原始判据的技能分流可在公共事件缺失时回退。无 FHR1 时，防御依赖可读的 CBE1 原生回执，缺少两项服务、接入前或队列覆盖的事件均不补记。旧技能插件和旧资源不要同时启用。

@@ -8,6 +8,7 @@ GU 1.4 的边境扩展开发仓库。这里集中维护插件调用接口、共�
 | [共享运行时](runtime/monster/README.md) · [地图选曲](runtime/monster/map_bgm.md) | 构建共享服务，检查个体隔离和任务选曲 |
 | [猎人服务](runtime/hunter/) · [状态目录](runtime/hunter/status-catalog.json) | 维护猎人受击、异常、动作时钟和解除条件 |
 | [边境基础技能](runtime/skills/README.md) | 构建 GU 1.4.0 基础技能及调用接口 V1 |
+| [战斗事件基础包](runtime/combat-events/README.md) | 提供 GU 战斗观察及 CBE1 调用接口 |
 | [批处理工具索引](tools/README.md) | 查找任务、动作、场景、审计、平衡及打包入口 |
 | [从开工到验收](docs/怪物移植完整开发指令.md) | 查看开发顺序、复用原则和交付标准 |
 | [GU Mod 管理器](docs/GU-Mod管理器.md) | Windows EXE 和源码，管理 PC 重编端与 Switch SD 卡的 Mod |

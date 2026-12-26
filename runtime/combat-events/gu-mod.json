@@ -1,0 +1,6 @@
+{
+  "version": "0.1.1",
+  "requires": ["mhgu-sdk.nro"],
+  "components": {"frontier_combat_events.nro": "0.1.1"},
+  "provenance": {"project": "T182", "owner": "Sol"}
+}
